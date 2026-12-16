@@ -1,3 +1,17 @@
 {
-  "item.better-z1.test_gem": "测试宝石"
+  "entity.better-z1.blood_zombie": "血眼僵尸",
+  "entity.better-z1.soldier_zombie": "士兵僵尸",
+  "item.better-z1.blood_pearl": "血珠",
+  "item.better-z1.bloody_iron_ingot": "染血的铁锭",
+  "block.better-z1.bloody_iron_block": "染血的铁块",
+  "item.better-z1.bloody_iron_block": "染血的铁块",
+  "item.better-z1.blood_zombie_spawn_egg": "血眼僵尸刷怪蛋",
+  "item.better-z1.soldier_zombie_spawn_egg": "士兵僵尸刷怪蛋",
+  "item.better-z1.bloody_netherite_sword": "染血的下界合金剑",
+  "advancements.better-z1.root.title": "更好的挑战",
+  "advancements.better-z1.root.description": "你准备好了吗？",
+  "advancements.better-z1.strange_eyes.title": "奇怪的眼睛",
+  "advancements.better-z1.strange_eyes.description": "击杀一只血眼僵尸",
+  "advancements.better-z1.soldier_zombie.title": "僵尸也有士兵？",
+  "advancements.better-z1.soldier_zombie.description": "击杀一只士兵僵尸"
 }

@@ -1,3 +1,17 @@
 {
-  "item.better-z1.test_gem": "Test Gem"
+  "entity.better-z1.blood_zombie": "Blood-Eyed Zombie",
+  "entity.better-z1.soldier_zombie": "Soldier Zombie",
+  "item.better-z1.blood_pearl": "Blood Pearl",
+  "item.better-z1.bloody_iron_ingot": "Bloody Iron Ingot",
+  "block.better-z1.bloody_iron_block": "Bloody Iron Block",
+  "item.better-z1.bloody_iron_block": "Bloody Iron Block",
+  "item.better-z1.blood_zombie_spawn_egg": "Blood-Eyed Zombie Spawn Egg",
+  "item.better-z1.soldier_zombie_spawn_egg": "Soldier Zombie Spawn Egg",
+  "item.better-z1.bloody_netherite_sword": "Bloody Netherite Sword",
+  "advancements.better-z1.root.title": "A Better Challenge",
+  "advancements.better-z1.root.description": "Are you ready?",
+  "advancements.better-z1.strange_eyes.title": "Strange Eyes",
+  "advancements.better-z1.strange_eyes.description": "Slay a Blood-Eyed Zombie",
+  "advancements.better-z1.soldier_zombie.title": "Zombies Have Soldiers Too?",
+  "advancements.better-z1.soldier_zombie.description": "Slay a Soldier Zombie"
 }

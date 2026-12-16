@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "better-z1:blood_pearl" },
+    { "item": "minecraft:iron_ingot" }
+  ],
+  "result": {
+    "item": "better-z1:bloody_iron_ingot",
+    "count": 1
+  }
+}

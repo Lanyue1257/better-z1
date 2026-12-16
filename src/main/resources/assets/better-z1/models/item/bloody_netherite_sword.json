@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "better-z1:item/bloody_netherite_sword"
+  }
+}

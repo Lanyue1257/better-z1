@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:strange_eyes",
+  "display": {
+    "icon": {
+      "item": "better-z1:bloody_iron_ingot"
+    },
+    "title": {
+      "translate": "advancements.better-z1.soldier_zombie.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.soldier_zombie.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_soldier_zombie": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:soldier_zombie"
+        }
+      }
+    }
+  }
+}

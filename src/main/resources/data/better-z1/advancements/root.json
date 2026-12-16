@@ -1,0 +1,22 @@
+{
+  "display": {
+    "icon": {
+      "item": "better-z1:bloody_netherite_sword"
+    },
+    "title": {
+      "translate": "advancements.better-z1.root.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.root.description"
+    },
+    "frame": "task",
+    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "show_toast": false,
+    "announce_to_chat": false
+  },
+  "criteria": {
+    "start": {
+      "trigger": "minecraft:tick"
+    }
+  }
+}

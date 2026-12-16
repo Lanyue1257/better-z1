@@ -3,7 +3,7 @@
 	"id": "better-z1",
 	"version": "${version}",
 	"name": "Better Z1",
-	"description": "一个 1.20.1 的 Fabric 实用工具模组，用来尝试各种工具与物品的扩展。",
+	"description": "更好的原版怪物，击败他们更有成就感。",
 	"authors": [
 		"lanyue!"
 	],
