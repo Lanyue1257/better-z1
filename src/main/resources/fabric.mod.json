@@ -1,0 +1,37 @@
+{
+	"schemaVersion": 1,
+	"id": "better-z1",
+	"version": "${version}",
+	"name": "Better Z1",
+	"description": "一个 1.20.1 的 Fabric 实用工具模组，用来尝试各种工具与物品的扩展。",
+	"authors": [
+		"lanyue!"
+	],
+	"license": "MIT",
+	"icon": "assets/better-z1/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.lanyue.tools.BetterZ1"
+		],
+		"client": [
+			"com.lanyue.tools.client.BetterZ1Client"
+		],
+		"fabric-datagen": [
+			"com.lanyue.tools.client.BetterZ1DataGenerator"
+		]
+	},
+	"mixins": [
+		"better-z1.mixins.json",
+		{
+			"config": "better-z1.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.20.1",
+		"java": ">=17",
+		"fabric-api": "*"
+	}
+}
