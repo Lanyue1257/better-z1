@@ -1,5 +1,8 @@
 package com.lanyue.tools;
 
+import com.lanyue.tools.block.PoweredTntBlock;
+import com.lanyue.tools.entity.NuclearPrimedTnt;
+import com.lanyue.tools.entity.WitherPrimedTnt;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,6 +41,36 @@ public final class ModBlocks {
             new BlockItem(FROST_GIANT_BONE, new Item.Properties())
     );
 
+    /**
+     * 核能TNT：属性 copy(Blocks.TNT)（硬度 0、徒手即碎、被火点燃、红石点燃、连锁引爆全都和原版一致），
+     * 只是点燃后掉的是自己的核能TNT 实体（换皮 + 威力 5.0）。
+     */
+    public static final Block NUCLEAR_TNT = Registry.register(
+            BuiltInRegistries.BLOCK,
+            BetterZ1.id("nuclear_tnt"),
+            new PoweredTntBlock(BlockBehaviour.Properties.copy(Blocks.TNT), NuclearPrimedTnt::create)
+    );
+    public static final Item NUCLEAR_TNT_ITEM = Registry.register(
+            BuiltInRegistries.ITEM,
+            BetterZ1.id("nuclear_tnt"),
+            new BlockItem(NUCLEAR_TNT, new Item.Properties())
+    );
+
+    /**
+     * 凋零TNT：威力是核能TNT 的两倍（10.0）。
+     * 硬度、抗爆、挖掘等级照抄黑曜石（必须钻石镐以上才挖得动），且只有精准采集才掉落本身。
+     */
+    public static final Block WITHER_TNT = Registry.register(
+            BuiltInRegistries.BLOCK,
+            BetterZ1.id("wither_tnt"),
+            new PoweredTntBlock(BlockBehaviour.Properties.copy(Blocks.OBSIDIAN), WitherPrimedTnt::create)
+    );
+    public static final Item WITHER_TNT_ITEM = Registry.register(
+            BuiltInRegistries.ITEM,
+            BetterZ1.id("wither_tnt"),
+            new BlockItem(WITHER_TNT, new Item.Properties())
+    );
+
     private ModBlocks() {
     }
 
@@ -47,6 +80,12 @@ public final class ModBlocks {
                     entries.accept(BLOODY_IRON_BLOCK_ITEM);
                     entries.accept(FROST_GIANT_BONE_ITEM);
                 });
-        BetterZ1.LOGGER.info("已注册染血的铁块、寒冰巨骨");
+        // 原版 TNT 在「红石方块」页
+        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
+                .register(entries -> {
+                    entries.accept(NUCLEAR_TNT_ITEM);
+                    entries.accept(WITHER_TNT_ITEM);
+                });
+        BetterZ1.LOGGER.info("已注册染血的铁块、寒冰巨骨、核能TNT、凋零TNT");
     }
 }

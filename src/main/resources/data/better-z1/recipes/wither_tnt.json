@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NWN",
+    "TDT",
+    "TTT"
+  ],
+  "key": {
+    "N": {
+      "item": "better-z1:nuclear_tnt"
+    },
+    "W": {
+      "item": "better-z1:wither_dust"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "T": {
+      "item": "minecraft:tnt"
+    }
+  },
+  "result": {
+    "item": "better-z1:wither_tnt",
+    "count": 1
+  }
+}

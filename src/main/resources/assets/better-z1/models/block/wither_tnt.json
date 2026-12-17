@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "better-z1:block/wither_tnt_top",
+    "bottom": "better-z1:block/wither_tnt_bottom",
+    "side": "better-z1:block/wither_tnt_side"
+  }
+}

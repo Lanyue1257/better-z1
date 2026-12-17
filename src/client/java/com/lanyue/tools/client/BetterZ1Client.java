@@ -3,10 +3,15 @@ package com.lanyue.tools.client;
 import com.lanyue.tools.ModEntities;
 import com.lanyue.tools.client.render.AceSniperRenderer;
 import com.lanyue.tools.client.render.BloodZombieRenderer;
+import com.lanyue.tools.client.render.GhostCreeperRenderer;
+import com.lanyue.tools.client.render.HellCreeperRenderer;
+import com.lanyue.tools.client.render.NuclearCreeperRenderer;
+import com.lanyue.tools.client.render.NuclearTntRenderer;
 import com.lanyue.tools.client.render.SkeletonDeadlyRenderer;
 import com.lanyue.tools.client.render.SmallSkeletonRenderer;
 import com.lanyue.tools.client.render.SoldierZombieRenderer;
 import com.lanyue.tools.client.render.ZombieLordRenderer;
+import com.lanyue.tools.client.render.WitherTntRenderer;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 
@@ -19,6 +24,13 @@ public class BetterZ1Client implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.SKELETON_DEADLY, SkeletonDeadlyRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SMALL_SKELETON, SmallSkeletonRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ACE_SNIPER, AceSniperRenderer::new);
+		EntityRendererRegistry.register(ModEntities.HELL_CREEPER, HellCreeperRenderer::new);
+		EntityRendererRegistry.register(ModEntities.NUCLEAR_CREEPER, NuclearCreeperRenderer::new);
+		EntityRendererRegistry.register(ModEntities.NUCLEAR_TNT, NuclearTntRenderer::new);
+		EntityRendererRegistry.register(ModEntities.WITHER_TNT, WitherTntRenderer::new);
+		EntityRendererRegistry.register(ModEntities.GHOST_CREEPER, GhostCreeperRenderer::new);
 	}
 }
+
+
 

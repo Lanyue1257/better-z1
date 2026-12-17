@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:root",
+  "display": {
+    "icon": {
+      "item": "better-z1:advanced_gunpowder"
+    },
+    "title": {
+      "translate": "advancements.better-z1.creeper_bang.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.creeper_bang.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_hell_creeper": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:hell_creeper"
+        }
+      }
+    }
+  }
+}

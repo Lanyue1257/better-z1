@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "NNN",
+    "GGG",
+    "NNN"
+  ],
+  "key": {
+    "N": {
+      "item": "better-z1:nuclear_dust"
+    },
+    "G": {
+      "item": "better-z1:advanced_gunpowder"
+    }
+  },
+  "result": {
+    "item": "better-z1:nuclear_tnt",
+    "count": 1
+  }
+}

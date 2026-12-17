@@ -28,6 +28,8 @@ public final class ModItems {
 	public static final Item FROST_GIANT_BONE = ModBlocks.FROST_GIANT_BONE_ITEM;
 	public static final Item BONE_NEEDLE = new Item(new Item.Properties());
 	public static final Item FAR_BONE = new Item(new Item.Properties());
+	/** 地狱苦力怕掉落的高级火药，原版火药的换色版 */
+	public static final Item ADVANCED_GUNPOWDER = new Item(new Item.Properties());
 	public static final Item LORD_BLOOD = new Item(new Item.Properties());
 	public static final Item ZOMBIE_KING_EYE = new Item(new Item.Properties());
 	public static final Item ZOMBIE_LORD_SPAWN_EGG = new SpawnEggItem(
@@ -41,6 +43,19 @@ public final class ModItems {
 	);
 	public static final Item ACE_SNIPER_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.ACE_SNIPER, 0x343435, 0xD8E0ED, new Item.Properties()
+	);
+	public static final Item HELL_CREEPER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.HELL_CREEPER, 0x6E0F0C, 0x1A0605, new Item.Properties()
+	);
+	/** 核能苦力怕掉落的核能粉尘，原版火药的黄绿换色版 */
+	public static final Item NUCLEAR_DUST = new Item(new Item.Properties());
+	public static final Item NUCLEAR_CREEPER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.NUCLEAR_CREEPER, 0x9BD13A, 0x2B3A08, new Item.Properties()
+	);
+	/** 鬼怕掉落的凋零粉尘，原版火药的紫黑换色版 */
+	public static final Item WITHER_DUST = new Item(new Item.Properties());
+	public static final Item GHOST_CREEPER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.GHOST_CREEPER, 0x2A1236, 0xB06CFF, new Item.Properties()
 	);
 	/** 只作成就图标使用，没有合成表，也不放进创造栏 */
 	public static final Item BLOODY_NETHERITE_SWORD = new Item(new Item.Properties());
@@ -57,12 +72,18 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("frost_bone"), FROST_BONE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bone_needle"), BONE_NEEDLE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("far_bone"), FAR_BONE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("advanced_gunpowder"), ADVANCED_GUNPOWDER);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("lord_blood"), LORD_BLOOD);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_king_eye"), ZOMBIE_KING_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_lord_spawn_egg"), ZOMBIE_LORD_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("skeleton_deadly_spawn_egg"), SKELETON_DEADLY_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_skeleton_spawn_egg"), SMALL_SKELETON_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ace_sniper_spawn_egg"), ACE_SNIPER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("hell_creeper_spawn_egg"), HELL_CREEPER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("nuclear_dust"), NUCLEAR_DUST);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("nuclear_creeper_spawn_egg"), NUCLEAR_CREEPER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("wither_dust"), WITHER_DUST);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ghost_creeper_spawn_egg"), GHOST_CREEPER_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
 
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
@@ -73,6 +94,9 @@ public final class ModItems {
 					entries.accept(FROST_BONE);
 					entries.accept(BONE_NEEDLE);
 					entries.accept(FAR_BONE);
+					entries.accept(ADVANCED_GUNPOWDER);
+					entries.accept(NUCLEAR_DUST);
+					entries.accept(WITHER_DUST);
 					entries.accept(LORD_BLOOD);
 					entries.accept(ZOMBIE_KING_EYE);
 				});
@@ -84,10 +108,14 @@ public final class ModItems {
 					entries.accept(SKELETON_DEADLY_SPAWN_EGG);
 					entries.accept(SMALL_SKELETON_SPAWN_EGG);
 					entries.accept(ACE_SNIPER_SPAWN_EGG);
+					entries.accept(HELL_CREEPER_SPAWN_EGG);
+					entries.accept(NUCLEAR_CREEPER_SPAWN_EGG);
+					entries.accept(GHOST_CREEPER_SPAWN_EGG);
 				});
 
 		BetterZ1.LOGGER.info("ModItems 已加载");
 	}
 }
+
 
 

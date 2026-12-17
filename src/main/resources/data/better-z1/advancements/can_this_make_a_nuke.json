@@ -1,0 +1,31 @@
+{
+  "parent": "better-z1:creeper_bang",
+  "display": {
+    "icon": {
+      "item": "better-z1:nuclear_dust"
+    },
+    "title": {
+      "translate": "advancements.better-z1.can_this_make_a_nuke.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.can_this_make_a_nuke.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "get_nuclear_dust": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "better-z1:nuclear_dust"
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

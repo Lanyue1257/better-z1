@@ -1,0 +1,36 @@
+{
+  "parent": "better-z1:can_this_make_a_nuke",
+  "display": {
+    "icon": {
+      "item": "better-z1:wither_dust"
+    },
+    "title": {
+      "translate": "advancements.better-z1.run_i_want_to_fight.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.run_i_want_to_fight.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_ghost_creeper_with_sword": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:ghost_creeper"
+        },
+        "killing_blow": {
+          "source_entity": {
+            "equipment": {
+              "mainhand": {
+                "tag": "minecraft:swords"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

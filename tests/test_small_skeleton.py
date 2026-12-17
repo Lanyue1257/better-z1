@@ -53,11 +53,12 @@ class SmallSkeletonTests(unittest.TestCase):
         self.assertIn("HELMET_DROP_CHANCE = 0.085F", entity)
         self.assertIn("if (!recentlyHit)", entity)
 
-    def test_natural_spawn_weight_is_just_below_soldier_and_vanilla_drops_remain(self):
+    def test_natural_spawn_weight_matches_soldier_tier(self):
         initializer = (JAVA / "BetterZ1.java").read_text(encoding="utf-8")
         self.assertIn("ModEntities.SMALL_SKELETON", initializer)
+        # 小骷髅与士兵僵尸、核能苦力怕同属第二档，权重都是 15
         self.assertIn("MobCategory.MONSTER,\n\t\t\t\tModEntities.SMALL_SKELETON,\n\t\t\t\t15,", initializer)
-        self.assertIn("ModEntities.SOLDIER_ZOMBIE,\n\t\t\t\t28,", initializer)
+        self.assertIn("ModEntities.SOLDIER_ZOMBIE,\n\t\t\t\t15,", initializer)
         loot = json.loads((RESOURCES / "data/better-z1/loot_tables/entities/small_skeleton.json").read_text(encoding="utf-8"))
         drops = Counter(entry["name"] for pool in loot["pools"] for entry in pool["entries"])
         self.assertEqual(drops, Counter({"minecraft:arrow": 1, "minecraft:bone": 1, "better-z1:frost_bone": 1}))

@@ -1,5 +1,6 @@
 package com.lanyue.tools;
 
+import com.lanyue.tools.entity.GhostCreeper;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -9,9 +10,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Skeleton;
 import net.minecraft.world.entity.monster.Zombie;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
 
 import org.slf4j.Logger;
@@ -72,6 +75,29 @@ public class BetterZ1 implements ModInitializer {
 				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
 				Monster::checkMonsterSpawnRules
 		);
+		// 地狱苦力怕：主世界沿用原版怪物的黑暗判定；下界没有天空光，改用"任意光照"判定（和僵尸猪灵同一套）
+		SpawnPlacements.register(
+				ModEntities.HELL_CREEPER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				(type, level, spawnType, pos, random) -> level.getLevel().dimension() == Level.NETHER
+						? Monster.checkAnyLightMonsterSpawnRules(type, level, spawnType, pos, random)
+						: Monster.checkMonsterSpawnRules(type, level, spawnType, pos, random)
+		);
+		// 核能苦力怕：和原版苦力怕一样只在暗处（夜晚 / 洞穴）生成
+		SpawnPlacements.register(
+				ModEntities.NUCLEAR_CREEPER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
+		// 鬼怕：同上，只在暗处生成；额外的 50% 稀有筛选在实体内部做
+		SpawnPlacements.register(
+				ModEntities.GHOST_CREEPER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
 
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.BLOOD_ZOMBIE,
@@ -97,23 +123,37 @@ public class BetterZ1 implements ModInitializer {
 				ModEntities.ACE_SNIPER,
 				Skeleton.createAttributes()
 		);
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.HELL_CREEPER,
+				Creeper.createAttributes()
+		);
+		// 核能苦力怕：血量 25，其余沿用苦力怕（爆炸威力在实体里自己调大）
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.NUCLEAR_CREEPER,
+				Creeper.createAttributes().add(Attributes.MAX_HEALTH, 25.0D)
+		);
+		// 鬼怕：领主级，血量 50，其余沿用苦力怕（爆炸威力 6.0 在实体里自己定）
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.GHOST_CREEPER,
+				Creeper.createAttributes().add(Attributes.MAX_HEALTH, GhostCreeper.maxHealth())
+		);
 
-		// 血眼僵尸（杂兵）：权重 60，约占夜间怪物的 10%，是士兵僵尸的两倍多
+		// 血眼僵尸（杂兵）：和地狱苦力怕、骷髅死士同一档，权重 45
 		BiomeModifications.addSpawn(
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.BLOOD_ZOMBIE,
-				60,
+				45,
 				1,
 				3
 		);
 
-		// 士兵僵尸（精英）：权重 28，按原版怪物池总量折算约占 5%
+		// 士兵僵尸（精英）：和核能苦力怕、小骷髅同一档，权重 15
 		BiomeModifications.addSpawn(
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.SOLDIER_ZOMBIE,
-				28,
+				15,
 				1,
 				2
 		);
@@ -138,7 +178,7 @@ public class BetterZ1 implements ModInitializer {
 				1
 		);
 
-		// 骷髅死士：和血眼僵尸同一档，权重 45（约 7.5%），一次 1–2 只
+		// 骷髅死士：和血眼僵尸、地狱苦力怕同一档，权重 45，一次 1–2 只
 		BiomeModifications.addSpawn(
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
@@ -148,7 +188,7 @@ public class BetterZ1 implements ModInitializer {
 				2
 		);
 
-		// 小骷髅：远程火力猛但只有 15 血，权重 15（约 2.6%），一次 1–2 只
+		// 小骷髅：和士兵僵尸、核能苦力怕同一档，权重 15，一次 1–2 只
 		BiomeModifications.addSpawn(
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
@@ -156,6 +196,44 @@ public class BetterZ1 implements ModInitializer {
 				15,
 				1,
 				2
+		);
+
+		// 地狱苦力怕：主世界权重 45（与血眼僵尸、骷髅死士同一档），下界权重 45（下界主力苦力怕）
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.HELL_CREEPER,
+				45,
+				1,
+				1
+		);
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInTheNether(),
+				MobCategory.MONSTER,
+				ModEntities.HELL_CREEPER,
+				45,
+				1,
+				2
+		);
+
+		// 核能苦力怕：只在主世界，权重 15（与士兵僵尸、小骷髅同一档），一次 1 只
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.NUCLEAR_CREEPER,
+				15,
+				1,
+				1
+		);
+
+		// 鬼怕：与僵尸领主、王牌狙击手同一档，权重 1、单只生成（实体内部再叠 50% 筛选）
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.GHOST_CREEPER,
+				1,
+				1,
+				1
 		);
 
 		ModItems.register();
@@ -166,3 +244,5 @@ public class BetterZ1 implements ModInitializer {
 		return new ResourceLocation(MOD_ID, path);
 	}
 }
+
+
