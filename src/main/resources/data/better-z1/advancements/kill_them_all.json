@@ -1,0 +1,22 @@
+{
+  "parent": "better-z1:dead_yet",
+  "display": {
+    "icon": {
+      "item": "better-z1:sticky_string"
+    },
+    "title": {
+      "translate": "advancements.better-z1.kill_them_all.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.kill_them_all.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "code": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

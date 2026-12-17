@@ -1,6 +1,10 @@
 package com.lanyue.tools;
 
 import com.lanyue.tools.entity.GhostCreeper;
+import com.lanyue.tools.entity.GiantVenomSpider;
+import com.lanyue.tools.entity.GreatSpiderMother;
+import com.lanyue.tools.entity.SmallSpider;
+import com.lanyue.tools.entity.SpiderMother;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
@@ -10,9 +14,11 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.entity.SpawnPlacements;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.CaveSpider;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.monster.Skeleton;
+import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
@@ -99,6 +105,38 @@ public class BetterZ1 implements ModInitializer {
 				Monster::checkMonsterSpawnRules
 		);
 
+		// 小蜘蛛：和原版蜘蛛一样只在暗处生成
+		SpawnPlacements.register(
+				ModEntities.SMALL_SPIDER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
+
+		// 蛛母：和原版蜘蛛一样只在暗处生成
+		SpawnPlacements.register(
+				ModEntities.SPIDER_MOTHER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
+
+		// 大蛛母：同样只在暗处生成
+		SpawnPlacements.register(
+				ModEntities.GREAT_SPIDER_MOTHER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
+
+		// 巨毒蜘蛛：和原版蜘蛛一样只在暗处（夜晚 / 洞穴）生成
+		SpawnPlacements.register(
+				ModEntities.GIANT_VENOM_SPIDER,
+				SpawnPlacements.Type.ON_GROUND,
+				Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
+				Monster::checkMonsterSpawnRules
+		);
+
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.BLOOD_ZOMBIE,
 				Zombie.createAttributes().add(Attributes.ATTACK_DAMAGE, 4.0D)
@@ -110,6 +148,31 @@ public class BetterZ1 implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.ZOMBIE_LORD,
 				Zombie.createAttributes().add(Attributes.ATTACK_DAMAGE, 6.0D)
+		);
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.SMALL_SPIDER,
+				Spider.createAttributes()
+						.add(Attributes.MAX_HEALTH, SmallSpider.MAX_HEALTH)
+						.add(Attributes.ATTACK_DAMAGE, SmallSpider.ATTACK_DAMAGE)
+		);
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.SPIDER_MOTHER,
+				Spider.createAttributes()
+						.add(Attributes.MAX_HEALTH, SpiderMother.MAX_HEALTH)
+		);
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.GREAT_SPIDER_MOTHER,
+				Spider.createAttributes()
+						.add(Attributes.MAX_HEALTH, GreatSpiderMother.MAX_HEALTH)
+						.add(Attributes.ATTACK_DAMAGE, GreatSpiderMother.ATTACK_DAMAGE)
+		);
+		// 巨毒蜘蛛：34 血、3 点伤害、10 点护甲
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.GIANT_VENOM_SPIDER,
+				CaveSpider.createAttributes()
+						.add(Attributes.MAX_HEALTH, GiantVenomSpider.MAX_HEALTH)
+						.add(Attributes.ATTACK_DAMAGE, GiantVenomSpider.ATTACK_DAMAGE)
+						.add(Attributes.ARMOR, GiantVenomSpider.ARMOR)
 		);
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.SKELETON_DEADLY,
@@ -231,6 +294,38 @@ public class BetterZ1 implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.GHOST_CREEPER,
+				1,
+				1,
+				1
+		);
+
+		// 蛛母：和血眼僵尸、骷髅死士、地狱苦力怕同一档，权重 45，单只生成（死亡还会放 4 只小蜘蛛）
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.SPIDER_MOTHER,
+				45,
+				1,
+				1
+		);
+
+		// 大蛛母：和士兵僵尸、小骷髅、核能苦力怕、小蜘蛛同一档，权重 15，单只生成
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.GREAT_SPIDER_MOTHER,
+				15,
+				1,
+				1
+		);
+
+		// 小蜘蛛：不自然生成（只能刷怪蛋、指令或蛛母死亡时放出），所以这里不加 addSpawn
+
+		// 巨毒蜘蛛：与僵尸领主、王牌狙击手、鬼怕同一档，权重 1、单只生成
+		BiomeModifications.addSpawn(
+				BiomeSelectors.foundInOverworld(),
+				MobCategory.MONSTER,
+				ModEntities.GIANT_VENOM_SPIDER,
 				1,
 				1,
 				1

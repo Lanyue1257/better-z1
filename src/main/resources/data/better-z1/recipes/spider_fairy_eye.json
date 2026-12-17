@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CGC",
+    "EDE",
+    "CCC"
+  ],
+  "key": {
+    "C": {
+      "item": "minecraft:cobweb"
+    },
+    "G": {
+      "item": "better-z1:venom_gland"
+    },
+    "E": {
+      "item": "better-z1:crimson_spider_eye"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "better-z1:spider_fairy_eye",
+    "count": 1
+  }
+}

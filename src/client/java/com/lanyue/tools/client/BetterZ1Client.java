@@ -4,11 +4,15 @@ import com.lanyue.tools.ModEntities;
 import com.lanyue.tools.client.render.AceSniperRenderer;
 import com.lanyue.tools.client.render.BloodZombieRenderer;
 import com.lanyue.tools.client.render.GhostCreeperRenderer;
+import com.lanyue.tools.client.render.GiantVenomSpiderRenderer;
+import com.lanyue.tools.client.render.GreatSpiderMotherRenderer;
 import com.lanyue.tools.client.render.HellCreeperRenderer;
 import com.lanyue.tools.client.render.NuclearCreeperRenderer;
 import com.lanyue.tools.client.render.NuclearTntRenderer;
 import com.lanyue.tools.client.render.SkeletonDeadlyRenderer;
 import com.lanyue.tools.client.render.SmallSkeletonRenderer;
+import com.lanyue.tools.client.render.SmallSpiderRenderer;
+import com.lanyue.tools.client.render.SpiderMotherRenderer;
 import com.lanyue.tools.client.render.SoldierZombieRenderer;
 import com.lanyue.tools.client.render.ZombieLordRenderer;
 import com.lanyue.tools.client.render.WitherTntRenderer;
@@ -29,6 +33,10 @@ public class BetterZ1Client implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.NUCLEAR_TNT, NuclearTntRenderer::new);
 		EntityRendererRegistry.register(ModEntities.WITHER_TNT, WitherTntRenderer::new);
 		EntityRendererRegistry.register(ModEntities.GHOST_CREEPER, GhostCreeperRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SMALL_SPIDER, SmallSpiderRenderer::new);
+		EntityRendererRegistry.register(ModEntities.SPIDER_MOTHER, SpiderMotherRenderer::new);
+		EntityRendererRegistry.register(ModEntities.GREAT_SPIDER_MOTHER, GreatSpiderMotherRenderer::new);
+		EntityRendererRegistry.register(ModEntities.GIANT_VENOM_SPIDER, GiantVenomSpiderRenderer::new);
 	}
 }
 

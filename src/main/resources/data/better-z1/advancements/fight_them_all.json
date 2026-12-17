@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:dead_yet",
+  "display": {
+    "icon": {
+      "item": "better-z1:great_spider_mother_spawn_egg"
+    },
+    "title": {
+      "translate": "advancements.better-z1.fight_them_all.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.fight_them_all.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_great_spider_mother": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:great_spider_mother"
+        }
+      }
+    }
+  }
+}

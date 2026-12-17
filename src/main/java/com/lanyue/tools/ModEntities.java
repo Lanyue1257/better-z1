@@ -2,6 +2,8 @@ package com.lanyue.tools;
 
 import com.lanyue.tools.entity.BloodZombie;
 import com.lanyue.tools.entity.GhostCreeper;
+import com.lanyue.tools.entity.GiantVenomSpider;
+import com.lanyue.tools.entity.GreatSpiderMother;
 import com.lanyue.tools.entity.HellCreeper;
 import com.lanyue.tools.entity.NuclearCreeper;
 import com.lanyue.tools.entity.NuclearPrimedTnt;
@@ -10,6 +12,8 @@ import com.lanyue.tools.entity.SoldierZombie;
 import com.lanyue.tools.entity.AceSniperSkeleton;
 import com.lanyue.tools.entity.SkeletonDeadly;
 import com.lanyue.tools.entity.SmallSkeleton;
+import com.lanyue.tools.entity.SmallSpider;
+import com.lanyue.tools.entity.SpiderMother;
 import com.lanyue.tools.entity.ZombieLord;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -125,6 +129,46 @@ public final class ModEntities {
                     .build("wither_tnt")
     );
 
+    /** 小蜘蛛：命中箱缩到原版蜘蛛的三分之一（1.4×0.9 → 0.47×0.3），血 3、伤害 1、活 15 秒 */
+    public static final EntityType<SmallSpider> SMALL_SPIDER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("small_spider"),
+            EntityType.Builder.of(SmallSpider::new, MobCategory.MONSTER)
+                    .sized(0.47F, 0.3F)
+                    .clientTrackingRange(8)
+                    .build("small_spider")
+    );
+
+    /** 蛛母：原版蜘蛛的 1.5 倍体型（2.1×1.35），血 24、伤害不变，死亡放 4 只小蜘蛛 */
+    public static final EntityType<SpiderMother> SPIDER_MOTHER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("spider_mother"),
+            EntityType.Builder.of(SpiderMother::new, MobCategory.MONSTER)
+                    .sized(2.1F, 1.35F)
+                    .clientTrackingRange(10)
+                    .build("spider_mother")
+    );
+
+    /** 大蛛母：蛛母的 3 倍体型（4.2×2.7），血 48、伤害 3.5，死亡放 2 只蛛母 + 8 只小蜘蛛 */
+    public static final EntityType<GreatSpiderMother> GREAT_SPIDER_MOTHER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("great_spider_mother"),
+            EntityType.Builder.of(GreatSpiderMother::new, MobCategory.MONSTER)
+                    .sized(4.2F, 2.7F)
+                    .clientTrackingRange(12)
+                    .build("great_spider_mother")
+    );
+
+    /** 巨毒蜘蛛：原版洞穴蜘蛛的 1.5 倍（0.7×0.5 → 1.05×0.75），血 34、护甲 10、伤害 3 */
+    public static final EntityType<GiantVenomSpider> GIANT_VENOM_SPIDER = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("giant_venom_spider"),
+            EntityType.Builder.of(GiantVenomSpider::new, MobCategory.MONSTER)
+                    .sized(1.05F, 0.75F)
+                    .clientTrackingRange(10)
+                    .build("giant_venom_spider")
+    );
+
     private ModEntities() {
     }
 
@@ -140,6 +184,10 @@ public final class ModEntities {
         BetterZ1.LOGGER.info("已注册核能TNT 实体：{}", BetterZ1.id("nuclear_tnt"));
         BetterZ1.LOGGER.info("已注册鬼怕：{}", BetterZ1.id("ghost_creeper"));
         BetterZ1.LOGGER.info("已注册凋零TNT 实体：{}", BetterZ1.id("wither_tnt"));
+        BetterZ1.LOGGER.info("已注册小蜘蛛：{}", BetterZ1.id("small_spider"));
+        BetterZ1.LOGGER.info("已注册蛛母：{}", BetterZ1.id("spider_mother"));
+        BetterZ1.LOGGER.info("已注册大蛛母：{}", BetterZ1.id("great_spider_mother"));
+        BetterZ1.LOGGER.info("已注册巨毒蜘蛛：{}", BetterZ1.id("giant_venom_spider"));
     }
 }
 

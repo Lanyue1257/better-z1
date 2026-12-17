@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:root",
+  "display": {
+    "icon": {
+      "item": "better-z1:crimson_spider_eye"
+    },
+    "title": {
+      "translate": "advancements.better-z1.dead_yet.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.dead_yet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_spider_mother": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:spider_mother"
+        }
+      }
+    }
+  }
+}

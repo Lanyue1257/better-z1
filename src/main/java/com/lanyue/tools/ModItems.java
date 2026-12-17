@@ -57,6 +57,25 @@ public final class ModItems {
 	public static final Item GHOST_CREEPER_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.GHOST_CREEPER, 0x2A1236, 0xB06CFF, new Item.Properties()
 	);
+	public static final Item SMALL_SPIDER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SMALL_SPIDER, 0x0B0B0D, 0xB01818, new Item.Properties()
+	);
+	public static final Item SPIDER_MOTHER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SPIDER_MOTHER, 0x0B0B0D, 0x7A1010, new Item.Properties()
+	);
+	public static final Item GREAT_SPIDER_MOTHER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.GREAT_SPIDER_MOTHER, 0x070708, 0x5C0C0C, new Item.Properties()
+	);
+	/** 蛛母掉落：粘稠的线（原版线模糊 + 反转）、猩红蜘蛛眼（原版蜘蛛眼模糊 + 反转） */
+	public static final Item STICKY_STRING = new Item(new Item.Properties());
+	public static final Item CRIMSON_SPIDER_EYE = new Item(new Item.Properties());
+	/** 巨毒蜘蛛掉落：毒腺（原版领主血液的深绿换色版） */
+	public static final Item VENOM_GLAND = new Item(new Item.Properties());
+	public static final Item GIANT_VENOM_SPIDER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.GIANT_VENOM_SPIDER, 0x0A120C, 0x6FAE5A, new Item.Properties()
+	);
+	/** 蜘蛛精的眼睛：末影之眼的换色版（中心蓝 / 内圈黑白 / 外圈绿） */
+	public static final Item SPIDER_FAIRY_EYE = new Item(new Item.Properties());
 	/** 只作成就图标使用，没有合成表，也不放进创造栏 */
 	public static final Item BLOODY_NETHERITE_SWORD = new Item(new Item.Properties());
 
@@ -84,6 +103,14 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("nuclear_creeper_spawn_egg"), NUCLEAR_CREEPER_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("wither_dust"), WITHER_DUST);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ghost_creeper_spawn_egg"), GHOST_CREEPER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_spider_spawn_egg"), SMALL_SPIDER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("spider_mother_spawn_egg"), SPIDER_MOTHER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("great_spider_mother_spawn_egg"), GREAT_SPIDER_MOTHER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("sticky_string"), STICKY_STRING);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("crimson_spider_eye"), CRIMSON_SPIDER_EYE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("venom_gland"), VENOM_GLAND);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("giant_venom_spider_spawn_egg"), GIANT_VENOM_SPIDER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("spider_fairy_eye"), SPIDER_FAIRY_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
 
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
@@ -97,6 +124,10 @@ public final class ModItems {
 					entries.accept(ADVANCED_GUNPOWDER);
 					entries.accept(NUCLEAR_DUST);
 					entries.accept(WITHER_DUST);
+					entries.accept(STICKY_STRING);
+					entries.accept(CRIMSON_SPIDER_EYE);
+					entries.accept(VENOM_GLAND);
+					entries.accept(SPIDER_FAIRY_EYE);
 					entries.accept(LORD_BLOOD);
 					entries.accept(ZOMBIE_KING_EYE);
 				});
@@ -111,6 +142,10 @@ public final class ModItems {
 					entries.accept(HELL_CREEPER_SPAWN_EGG);
 					entries.accept(NUCLEAR_CREEPER_SPAWN_EGG);
 					entries.accept(GHOST_CREEPER_SPAWN_EGG);
+					entries.accept(SMALL_SPIDER_SPAWN_EGG);
+					entries.accept(SPIDER_MOTHER_SPAWN_EGG);
+					entries.accept(GREAT_SPIDER_MOTHER_SPAWN_EGG);
+					entries.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
 				});
 
 		BetterZ1.LOGGER.info("ModItems 已加载");

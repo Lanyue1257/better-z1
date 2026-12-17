@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:fight_them_all",
+  "display": {
+    "icon": {
+      "item": "better-z1:venom_gland"
+    },
+    "title": {
+      "translate": "advancements.better-z1.not_that_tough.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.not_that_tough.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_giant_venom_spider": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:giant_venom_spider"
+        }
+      }
+    }
+  }
+}
