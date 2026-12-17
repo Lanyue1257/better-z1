@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L ",
+    "BDB",
+    " B "
+  ],
+  "key": {
+    "L": {
+      "item": "better-z1:lord_blood"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "B": {
+      "item": "better-z1:bloody_iron_block"
+    }
+  },
+  "result": {
+    "item": "better-z1:zombie_king_eye",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "better-z1:frost_giant_bone"
+    }
+  ],
+  "result": {
+    "item": "better-z1:frost_bone",
+    "count": 9
+  }
+}

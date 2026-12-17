@@ -1,0 +1,29 @@
+{
+  "parent": "better-z1:strange_eyes",
+  "display": {
+    "icon": {
+      "item": "minecraft:zombie_head"
+    },
+    "title": {
+      "translate": "advancements.better-z1.zombie_hut.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.zombie_hut.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "enter_zombie_hut": {
+      "trigger": "minecraft:location",
+      "conditions": {
+        "player": {
+          "location": {
+            "structure": "better-z1:zombie_hut"
+          }
+        }
+      }
+    }
+  }
+}

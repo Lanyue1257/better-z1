@@ -1,5 +1,6 @@
 package com.lanyue.tools.entity;
 
+import com.lanyue.tools.DroppedGear;
 import com.lanyue.tools.ModItems;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.RandomSource;
@@ -36,8 +37,6 @@ public class SoldierZombie extends Zombie {
     private static final float SWORD_DROP_CHANCE = 0.08F;
     /** 每级抢夺增加的概率 */
     private static final float SWORD_DROP_CHANCE_PER_LOOTING = 0.02F;
-    /** 掉落时剑只剩多少耐久（铁剑满耐久 250，剩 40 够用一阵，也能铁砧修复） */
-    private static final int SWORD_REMAINING_DURABILITY = 40;
     /** 染血铁锭掉落上限（1~3） */
     private static final int MAX_INGOT_DROP = 3;
     /** 是否持有亡灵杀手版铁剑（false 则为锋利版），用于决定掉落物的附魔 */
@@ -72,7 +71,8 @@ public class SoldierZombie extends Zombie {
     private void equipArmorPiece(EquipmentSlot slot, Item item) {
         ItemStack stack = new ItemStack(item);
         stack.enchant(Enchantments.ALL_DAMAGE_PROTECTION, ARMOR_PROTECTION_LEVEL);
-        setItemSlot(slot, stack);
+        // 穿上时就已经是磨损状态，原版按 dropChance 掉出来的也是磨损品
+        setItemSlot(slot, DroppedGear.worn(stack, getRandom()));
         setDropChance(slot, 0.01F);
     }
 
@@ -103,9 +103,7 @@ public class SoldierZombie extends Zombie {
         float swordChance = SWORD_DROP_CHANCE + SWORD_DROP_CHANCE_PER_LOOTING * lootingLevel;
         if (getRandom().nextFloat() < swordChance) {
             ItemStack sword = createSword(this.smiteSword);
-            int maxDamage = sword.getMaxDamage();
-            sword.setDamageValue(Math.max(0, maxDamage - SWORD_REMAINING_DURABILITY));
-            spawnAtLocation(sword);
+            DroppedGear.spawnWorn(this, sword);
         }
 
         // 2) 染血铁锭 1~3 枚，保底 1，上限就是 3（抢夺不再叠加数量）
@@ -127,3 +125,5 @@ public class SoldierZombie extends Zombie {
         tag.putBoolean("SmiteSword", this.smiteSword);
     }
 }
+
+

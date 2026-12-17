@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 1837465,
+    "spacing": 40,
+    "separation": 14,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "better-z1:zombie_hut",
+      "weight": 1
+    }
+  ]
+}

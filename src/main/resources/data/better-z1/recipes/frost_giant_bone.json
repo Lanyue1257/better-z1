@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "BBB",
+    "BBB",
+    "BBB"
+  ],
+  "key": {
+    "B": {
+      "item": "better-z1:frost_bone"
+    }
+  },
+  "result": {
+    "item": "better-z1:frost_giant_bone",
+    "count": 1
+  }
+}

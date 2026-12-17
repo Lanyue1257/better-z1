@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:soldier_zombie",
+  "display": {
+    "icon": {
+      "item": "better-z1:lord_blood"
+    },
+    "title": {
+      "translate": "advancements.better-z1.zombie_lord.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.zombie_lord.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_zombie_lord": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:zombie_lord"
+        }
+      }
+    }
+  }
+}

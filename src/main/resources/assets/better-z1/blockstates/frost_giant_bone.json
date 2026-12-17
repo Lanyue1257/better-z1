@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "better-z1:block/frost_giant_bone",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "better-z1:block/frost_giant_bone"
+    },
+    "axis=z": {
+      "model": "better-z1:block/frost_giant_bone",
+      "x": 90
+    }
+  }
+}

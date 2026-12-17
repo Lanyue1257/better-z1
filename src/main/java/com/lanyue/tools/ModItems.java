@@ -22,6 +22,26 @@ public final class ModItems {
 	public static final Item SOLDIER_ZOMBIE_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.SOLDIER_ZOMBIE, 0x4A4D53, 0xB01818, new Item.Properties()
 	);
+	public static final Item FROST_MARROW = new Item(new Item.Properties());
+	public static final Item FROST_BONE = new Item(new Item.Properties());
+	/** 寒冰巨骨是方块（可放置），物品形态用方块自己的 BlockItem */
+	public static final Item FROST_GIANT_BONE = ModBlocks.FROST_GIANT_BONE_ITEM;
+	public static final Item BONE_NEEDLE = new Item(new Item.Properties());
+	public static final Item FAR_BONE = new Item(new Item.Properties());
+	public static final Item LORD_BLOOD = new Item(new Item.Properties());
+	public static final Item ZOMBIE_KING_EYE = new Item(new Item.Properties());
+	public static final Item ZOMBIE_LORD_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ZOMBIE_LORD, 0x26151A, 0xC51E3A, new Item.Properties()
+	);
+	public static final Item SKELETON_DEADLY_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SKELETON_DEADLY, 0x343435, 0xD7C9A3, new Item.Properties()
+	);
+	public static final Item SMALL_SKELETON_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SMALL_SKELETON, 0x343435, 0x8E9AA9, new Item.Properties()
+	);
+	public static final Item ACE_SNIPER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ACE_SNIPER, 0x343435, 0xD8E0ED, new Item.Properties()
+	);
 	/** 只作成就图标使用，没有合成表，也不放进创造栏 */
 	public static final Item BLOODY_NETHERITE_SWORD = new Item(new Item.Properties());
 
@@ -33,19 +53,41 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_iron_ingot"), BLOODY_IRON_INGOT);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("blood_zombie_spawn_egg"), BLOOD_ZOMBIE_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("soldier_zombie_spawn_egg"), SOLDIER_ZOMBIE_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("frost_marrow"), FROST_MARROW);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("frost_bone"), FROST_BONE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bone_needle"), BONE_NEEDLE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("far_bone"), FAR_BONE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("lord_blood"), LORD_BLOOD);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_king_eye"), ZOMBIE_KING_EYE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_lord_spawn_egg"), ZOMBIE_LORD_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("skeleton_deadly_spawn_egg"), SKELETON_DEADLY_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_skeleton_spawn_egg"), SMALL_SKELETON_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ace_sniper_spawn_egg"), ACE_SNIPER_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
 
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
 				.register(entries -> {
 					entries.accept(BLOOD_PEARL);
 					entries.accept(BLOODY_IRON_INGOT);
+					entries.accept(FROST_MARROW);
+					entries.accept(FROST_BONE);
+					entries.accept(BONE_NEEDLE);
+					entries.accept(FAR_BONE);
+					entries.accept(LORD_BLOOD);
+					entries.accept(ZOMBIE_KING_EYE);
 				});
 		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS)
 				.register(entries -> {
 					entries.accept(BLOOD_ZOMBIE_SPAWN_EGG);
 					entries.accept(SOLDIER_ZOMBIE_SPAWN_EGG);
+					entries.accept(ZOMBIE_LORD_SPAWN_EGG);
+					entries.accept(SKELETON_DEADLY_SPAWN_EGG);
+					entries.accept(SMALL_SKELETON_SPAWN_EGG);
+					entries.accept(ACE_SNIPER_SPAWN_EGG);
 				});
 
 		BetterZ1.LOGGER.info("ModItems 已加载");
 	}
 }
+
+

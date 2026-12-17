@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " MM",
+    "MMM",
+    "MM "
+  ],
+  "key": {
+    "M": {
+      "item": "better-z1:frost_marrow"
+    }
+  },
+  "result": {
+    "item": "better-z1:frost_bone",
+    "count": 1
+  }
+}
+

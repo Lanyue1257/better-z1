@@ -4,6 +4,7 @@ import com.lanyue.tools.ModEntities;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Difficulty;
 import net.minecraft.world.DifficultyInstance;
+import com.lanyue.tools.DroppedGear;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.MobSpawnType;
@@ -24,8 +25,8 @@ import java.util.List;
  * 只会随机沾 1~3 件皮甲/金甲；穿全套铁甲、持铁剑的精英款是 {@link SoldierZombie}（士兵僵尸）。
  */
 public class BloodZombie extends Zombie {
-    /** 自然生成时穿 1~3 件皮甲/金甲的概率 */
-    private static final float EXTRA_ARMOR_CHANCE = 0.15F;
+    /** 自然生成时穿皮甲/金甲的概率（原版随机护甲照旧保留，这层只提高自选甲的出场率） */
+    private static final float EXTRA_ARMOR_CHANCE = 0.3F;
     /** 困难难度下额外带一只同伴的概率 */
     private static final float HARD_MODE_COMPANION_CHANCE = 0.2F;
 
@@ -78,10 +79,12 @@ public class BloodZombie extends Zombie {
         List<EquipmentSlot> slots = new ArrayList<>(List.of(
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET
         ));
+        // 1~3 件等概率
         int pieceCount = 1 + random.nextInt(3);
         for (int i = 0; i < pieceCount; i++) {
             EquipmentSlot slot = slots.remove(random.nextInt(slots.size()));
-            setItemSlot(slot, new ItemStack(random.nextBoolean() ? leatherArmor(slot) : goldenArmor(slot)));
+            // 穿上时就带磨损，原版 dropChance 掉出来的不会是满耐久
+            setItemSlot(slot, DroppedGear.worn(new ItemStack(random.nextBoolean() ? leatherArmor(slot) : goldenArmor(slot)), random));
             setDropChance(slot, 0.085F);
         }
     }
@@ -106,3 +109,4 @@ public class BloodZombie extends Zombie {
         };
     }
 }
+

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "better-z1:block/frost_giant_bone_top",
+    "side": "better-z1:block/frost_giant_bone_side"
+  }
+}

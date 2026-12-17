@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " N ",
+    "GDG",
+    " G "
+  ],
+  "key": {
+    "N": {
+      "item": "better-z1:bone_needle"
+    },
+    "G": {
+      "item": "better-z1:frost_giant_bone"
+    },
+    "D": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "item": "better-z1:far_bone",
+    "count": 1
+  }
+}

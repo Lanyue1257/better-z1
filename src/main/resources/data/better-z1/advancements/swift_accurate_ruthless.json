@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:blue_skeleton",
+  "display": {
+    "icon": {
+      "item": "better-z1:frost_bone"
+    },
+    "title": {
+      "translate": "advancements.better-z1.swift_accurate_ruthless.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.swift_accurate_ruthless.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_small_skeleton": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:small_skeleton"
+        }
+      }
+    }
+  }
+}

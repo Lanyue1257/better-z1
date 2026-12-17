@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:root",
+  "display": {
+    "icon": {
+      "item": "better-z1:frost_marrow"
+    },
+    "title": {
+      "translate": "advancements.better-z1.blue_skeleton.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.blue_skeleton.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_skeleton_deadly": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:skeleton_deadly"
+        }
+      }
+    }
+  }
+}
