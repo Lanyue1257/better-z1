@@ -61,14 +61,22 @@ class BoneGearTests(unittest.TestCase):
 
     def test_far_bone_is_a_bigger_and_deeper_bone(self):
         frost = Image.open(ASSETS / "textures/item/frost_bone.png").convert("RGBA")
-        far = Image.open(ASSETS / "textures/item/far_bone.png").convert("RGBA")
-        self.assertEqual(far.size, (16, 16))
+        far_sheet = Image.open(ASSETS / "textures/item/far_bone.png").convert("RGBA")
+        # 远骨是动画贴图：宽 16，高为 16 的整数倍，且必须有 mcmeta
+        self.assertEqual(far_sheet.size[0], 16)
+        self.assertEqual(far_sheet.size[1] % 16, 0)
+        if far_sheet.size[1] > 16:
+            meta = ASSETS / "textures/item/far_bone.png.mcmeta"
+            self.assertTrue(meta.exists())
+            anim = json.loads(meta.read_text(encoding="utf-8"))["animation"]
+            self.assertGreaterEqual(anim["frametime"], 1)
+        far = far_sheet.crop((0, 0, 16, 16))
 
-        def filled(im):
-            bbox = im.getbbox()
-            return (bbox[2] - bbox[0]) * (bbox[3] - bbox[1])
+        def opaque(im):
+            return sum(1 for r, g, b, a in im.getdata() if a > 0)
 
-        self.assertGreater(filled(far), filled(frost) * 1.15)
+        # 远骨仍是比寒冰骨更粗更长的一根（按实际着墨像素算，动画贴图只看首帧）
+        self.assertGreater(opaque(far), opaque(frost) * 1.2)
         far_px = [(r, g, b) for r, g, b, a in far.getdata() if a > 0]
         frost_px = [(r, g, b) for r, g, b, a in frost.getdata() if a > 0]
 
