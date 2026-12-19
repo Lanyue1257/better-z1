@@ -14,6 +14,7 @@ import com.lanyue.tools.entity.SkeletonDeadly;
 import com.lanyue.tools.entity.SmallSkeleton;
 import com.lanyue.tools.entity.SmallSpider;
 import com.lanyue.tools.entity.SpiderMother;
+import com.lanyue.tools.entity.ZombieKing;
 import com.lanyue.tools.entity.ZombieLord;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -47,6 +48,17 @@ public final class ModEntities {
                     .fireImmune()
                     .clientTrackingRange(8)
                     .build("zombie_lord")
+    );
+
+    /** 王者史蒂夫：竞技场 Boss，模型三格高，碰撞箱 1.1 × 3.0，免疫火焰，不自然生成 */
+    public static final EntityType<ZombieKing> ZOMBIE_KING = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("zombie_king"),
+            EntityType.Builder.of(ZombieKing::new, MobCategory.MONSTER)
+                    .sized(1.1F, 3.0F)
+                    .fireImmune()
+                    .clientTrackingRange(10)
+                    .build("zombie_king")
     );
 
     public static final EntityType<SkeletonDeadly> SKELETON_DEADLY = Registry.register(
@@ -176,6 +188,7 @@ public final class ModEntities {
         BetterZ1.LOGGER.info("已注册血眼僵尸：{}", BetterZ1.id("blood_zombie"));
         BetterZ1.LOGGER.info("已注册士兵僵尸：{}", BetterZ1.id("soldier_zombie"));
         BetterZ1.LOGGER.info("已注册僵尸领主：{}", BetterZ1.id("zombie_lord"));
+        BetterZ1.LOGGER.info("已注册僵王：{}", BetterZ1.id("zombie_king"));
         BetterZ1.LOGGER.info("已注册骷髅死士：{}", BetterZ1.id("skeleton_deadly"));
         BetterZ1.LOGGER.info("已注册小骷髅：{}", BetterZ1.id("small_skeleton"));
         BetterZ1.LOGGER.info("已注册王牌狙击手：{}", BetterZ1.id("ace_sniper"));

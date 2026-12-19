@@ -6,6 +6,8 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SpawnEggItem;
+import net.minecraft.world.item.SwordItem;
+import net.minecraft.world.item.Tiers;
 
 /**
  * 所有物品都在这里登记。
@@ -32,6 +34,10 @@ public final class ModItems {
 	public static final Item ADVANCED_GUNPOWDER = new Item(new Item.Properties());
 	public static final Item LORD_BLOOD = new Item(new Item.Properties());
 	public static final Item ZOMBIE_KING_EYE = new Item(new Item.Properties());
+	/** 王者史蒂夫的刷怪蛋：墨绿皮肤 + 金色王冠 */
+	public static final Item ZOMBIE_KING_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ZOMBIE_KING, 0x2C4A22, 0xD8C22C, new Item.Properties()
+	);
 	public static final Item ZOMBIE_LORD_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.ZOMBIE_LORD, 0x26151A, 0xC51E3A, new Item.Properties()
 	);
@@ -76,8 +82,10 @@ public final class ModItems {
 	);
 	/** 蜘蛛精的眼睛：末影之眼的换色版（中心蓝 / 内圈黑白 / 外圈绿） */
 	public static final Item SPIDER_FAIRY_EYE = new Item(new Item.Properties());
-	/** 只作成就图标使用，没有合成表，也不放进创造栏 */
-	public static final Item BLOODY_NETHERITE_SWORD = new Item(new Item.Properties());
+	/** 僵王掉落：真正的下界合金剑（数值与下界合金剑一致，3 附加伤害 / 1.6 攻速） */
+	public static final Item BLOODY_NETHERITE_SWORD = new SwordItem(
+			Tiers.NETHERITE, 3, -2.4F, new Item.Properties()
+	);
 
 	private ModItems() {
 	}
@@ -94,6 +102,7 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("advanced_gunpowder"), ADVANCED_GUNPOWDER);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("lord_blood"), LORD_BLOOD);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_king_eye"), ZOMBIE_KING_EYE);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_king_spawn_egg"), ZOMBIE_KING_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_lord_spawn_egg"), ZOMBIE_LORD_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("skeleton_deadly_spawn_egg"), SKELETON_DEADLY_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_skeleton_spawn_egg"), SMALL_SKELETON_SPAWN_EGG);
@@ -146,6 +155,7 @@ public final class ModItems {
 					entries.accept(SPIDER_MOTHER_SPAWN_EGG);
 					entries.accept(GREAT_SPIDER_MOTHER_SPAWN_EGG);
 					entries.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
+					entries.accept(ZOMBIE_KING_SPAWN_EGG);
 				});
 
 		BetterZ1.LOGGER.info("ModItems 已加载");

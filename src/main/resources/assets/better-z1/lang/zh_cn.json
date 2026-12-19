@@ -2,6 +2,7 @@
   "entity.better-z1.blood_zombie": "血眼僵尸",
   "entity.better-z1.soldier_zombie": "士兵僵尸",
   "entity.better-z1.zombie_lord": "僵尸领主",
+  "entity.better-z1.zombie_king": "王者史蒂夫",
   "entity.better-z1.skeleton_deadly": "骷髅死士",
   "entity.better-z1.small_skeleton": "小骷髅",
   "entity.better-z1.ace_sniper": "王牌狙击手",
@@ -77,8 +78,18 @@
   "advancements.better-z1.fight_them_all.description": "击杀一只大蛛母",
   "entity.better-z1.giant_venom_spider": "巨毒蜘蛛",
   "item.better-z1.giant_venom_spider_spawn_egg": "巨毒蜘蛛刷怪蛋",
+  "item.better-z1.zombie_king_spawn_egg": "王者史蒂夫刷怪蛋",
   "item.better-z1.venom_gland": "毒腺",
   "item.better-z1.spider_fairy_eye": "蜘蛛精的眼睛",
   "advancements.better-z1.not_that_tough.title": "不过如此",
-  "advancements.better-z1.not_that_tough.description": "击杀巨毒蜘蛛"
+  "advancements.better-z1.not_that_tough.description": "击杀巨毒蜘蛛",
+  "block.better-z1.zombie_altar": "召唤祭坛",
+  "item.better-z1.zombie_altar": "召唤祭坛",
+  "block.better-z1.zombie_altar.cooling": "祭坛还在冷却，%s 秒后再来",
+  "block.better-z1.zombie_altar.summoned": "王者史蒂夫已苏醒",
+  "block.better-z1.zombie_altar.awakening": "曾经的王者即将苏醒",
+  "block.better-z1.zombie_altar.no_space": "祭坛上方需要 3 格空位",
+  "subtitles.better-z1.zombie_king.hurt": "王者史蒂夫：低吼",
+  "subtitles.better-z1.zombie_king.ambient": "王者史蒂夫：低吟",
+  "subtitles.better-z1.zombie_king.death": "王者史蒂夫：倒下"
 }

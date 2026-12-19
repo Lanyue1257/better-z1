@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 4819273,
+    "spacing": 80,
+    "separation": 18,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "better-z1:monster_inn",
+      "weight": 1
+    }
+  ]
+}

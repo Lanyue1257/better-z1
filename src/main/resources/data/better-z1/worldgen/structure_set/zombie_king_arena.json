@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 20261219,
+    "spacing": 188,
+    "separation": 100,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "better-z1:zombie_king_arena",
+      "weight": 1
+    }
+  ]
+}

@@ -7,6 +7,10 @@ repositories {
 	// 国内加速：阿里云公共仓库（代理 Maven Central）
 	maven { name = 'AliyunPublic'; url = 'https://maven.aliyun.com/repository/public' }
 	maven { name = 'AliyunGoogle'; url = 'https://maven.aliyun.com/repository/google' }
+	// GeckoLib 官方仓库（备用）
+	maven { name = 'GeckoLib'; url = 'https://dl.cloudsmith.io/public/geckolib3/geckolib/maven/' }
+	// CurseForge 依赖代理
+	maven { name = 'Cursemaven'; url = 'https://cursemaven.com' }
 	// Add repositories to retrieve artifacts from in here.
 	// You should only use this when depending on other mods because
 	// Loom adds the essential maven repositories to download Minecraft and libraries from automatically.
@@ -40,6 +44,9 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// GeckoLib —— 自定义模型/动画/骨骼渲染
+	modImplementation "software.bernie.geckolib:geckolib-fabric-1.20.1:${project.geckolib_version}"
 }
 
 processResources {

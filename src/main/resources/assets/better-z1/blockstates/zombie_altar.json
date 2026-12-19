@@ -1,0 +1,6 @@
+{
+  "variants": {
+    "summoned=false": { "model": "better-z1:block/zombie_altar" },
+    "summoned=true": { "model": "better-z1:block/zombie_altar_summoned" }
+  }
+}

@@ -14,6 +14,7 @@ import com.lanyue.tools.client.render.SmallSkeletonRenderer;
 import com.lanyue.tools.client.render.SmallSpiderRenderer;
 import com.lanyue.tools.client.render.SpiderMotherRenderer;
 import com.lanyue.tools.client.render.SoldierZombieRenderer;
+import com.lanyue.tools.client.render.ZombieKingRenderer;
 import com.lanyue.tools.client.render.ZombieLordRenderer;
 import com.lanyue.tools.client.render.WitherTntRenderer;
 import net.fabricmc.api.ClientModInitializer;
@@ -25,6 +26,7 @@ public class BetterZ1Client implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.BLOOD_ZOMBIE, BloodZombieRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SOLDIER_ZOMBIE, SoldierZombieRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ZOMBIE_LORD, ZombieLordRenderer::new);
+		EntityRendererRegistry.register(ModEntities.ZOMBIE_KING, ZombieKingRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SKELETON_DEADLY, SkeletonDeadlyRenderer::new);
 		EntityRendererRegistry.register(ModEntities.SMALL_SKELETON, SmallSkeletonRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ACE_SNIPER, AceSniperRenderer::new);

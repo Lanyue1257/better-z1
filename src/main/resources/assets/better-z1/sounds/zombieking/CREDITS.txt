@@ -1,0 +1,48 @@
+音效素材署名 / Sound Credits
+============================
+
+文件: sounds/zombieking/hurt.ogg
+原名: Zombie_60.wav
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316255/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+       https://creativecommons.org/licenses/by/4.0/
+改动: 重采样至 44.1 kHz、整体降调、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/hurt2.ogg
+原名: Zombie_59.wav
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316256/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+       https://creativecommons.org/licenses/by/4.0/
+改动: 重采样至 44.1 kHz、整体降调、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/ambient1.ogg
+原名: Zombie_75.wav
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316253/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+       https://creativecommons.org/licenses/by/4.0/
+改动: 重采样至 44.1 kHz、整体降调、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/death.ogg
+原名: Zombie_50.wav
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316234/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+       https://creativecommons.org/licenses/by/4.0/
+改动: 重采样至 44.1 kHz、降调 0.82、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/hurt3.ogg
+原名: Zombie_59.wav（与 hurt2 同源，音高更高、更接近原声）
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316256/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+改动: 重采样至 44.1 kHz、降调 0.95、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/hurt4.ogg
+原名: Zombie_60.wav（与 hurt 同源，降得更沉）
+作者: LittleRobotSoundFactory
+来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316255/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+改动: 重采样至 44.1 kHz、降调 0.78、峰值归一化、首尾淡入淡出。

@@ -5,9 +5,11 @@ import com.lanyue.tools.entity.GiantVenomSpider;
 import com.lanyue.tools.entity.GreatSpiderMother;
 import com.lanyue.tools.entity.SmallSpider;
 import com.lanyue.tools.entity.SpiderMother;
+import com.lanyue.tools.entity.ZombieKing;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 
 import net.minecraft.resources.ResourceLocation;
@@ -40,8 +42,12 @@ public class BetterZ1 implements ModInitializer {
 		// However, some things (like resources) may still be uninitialized.
 		// Proceed with mild caution.
 
+		ModSounds.register();
 		ModEntities.register();
 		ModBlocks.register();
+
+		// 祭坛的召唤延迟与冷却睁眼都靠这个每 tick 检查（状态存在 AltarData 里，重启不丢）
+		ServerTickEvents.START_SERVER_TICK.register(com.lanyue.tools.block.ZombieAltarBlock::onServerTick);
 
 		// 刷怪位置约束：只在地面上、且沿用原版怪物的黑暗/难度判定，避免白天刷出
 		SpawnPlacements.register(
@@ -148,6 +154,16 @@ public class BetterZ1 implements ModInitializer {
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.ZOMBIE_LORD,
 				Zombie.createAttributes().add(Attributes.ATTACK_DAMAGE, 6.0D)
+		);
+		// 僵王：500 血、12 点伤害、10 点护甲、80% 击退抗性
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.ZOMBIE_KING,
+				Zombie.createAttributes()
+						.add(Attributes.MAX_HEALTH, ZombieKing.MAX_HEALTH)
+						.add(Attributes.ATTACK_DAMAGE, ZombieKing.ATTACK_DAMAGE)
+						.add(Attributes.ARMOR, ZombieKing.ARMOR)
+						.add(Attributes.KNOCKBACK_RESISTANCE, ZombieKing.KNOCKBACK_RESISTANCE)
+						.add(Attributes.MOVEMENT_SPEED, ZombieKing.MOVEMENT_SPEED)
 		);
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.SMALL_SPIDER,

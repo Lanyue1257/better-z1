@@ -43,3 +43,11 @@ replay_*.log
 
 __pycache__/
 *.pyc
+
+# 本地工作产物（不入库）
+.tmp_altar/
+backup_king/
+backups/
+preview/
+sounds_src/
+blockbench/

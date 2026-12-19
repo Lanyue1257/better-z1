@@ -2,6 +2,7 @@
   "entity.better-z1.blood_zombie": "Blood-Eyed Zombie",
   "entity.better-z1.soldier_zombie": "Soldier Zombie",
   "entity.better-z1.zombie_lord": "Zombie Lord",
+  "entity.better-z1.zombie_king": "King Steve",
   "entity.better-z1.skeleton_deadly": "Elite Skeleton",
   "entity.better-z1.small_skeleton": "Small Skeleton",
   "entity.better-z1.ace_sniper": "Ace Sniper",
@@ -77,8 +78,18 @@
   "advancements.better-z1.fight_them_all.description": "Kill a Great Spider Mother",
   "entity.better-z1.giant_venom_spider": "Giant Venom Spider",
   "item.better-z1.giant_venom_spider_spawn_egg": "Giant Venom Spider Spawn Egg",
+  "item.better-z1.zombie_king_spawn_egg": "King Steve Spawn Egg",
   "item.better-z1.venom_gland": "Venom Gland",
   "item.better-z1.spider_fairy_eye": "Spider Fairy Eye",
   "advancements.better-z1.not_that_tough.title": "That's All?",
-  "advancements.better-z1.not_that_tough.description": "Kill a Giant Venom Spider"
+  "advancements.better-z1.not_that_tough.description": "Kill a Giant Venom Spider",
+  "block.better-z1.zombie_altar": "Summoning Altar",
+  "item.better-z1.zombie_altar": "Summoning Altar",
+  "block.better-z1.zombie_altar.cooling": "Altar is cooling down, %s s left",
+  "block.better-z1.zombie_altar.summoned": "King Steve has awakened",
+  "block.better-z1.zombie_altar.awakening": "The King of old is about to awaken",
+  "block.better-z1.zombie_altar.no_space": "The altar needs 3 blocks of space above",
+  "subtitles.better-z1.zombie_king.hurt": "Zombie King grumbles",
+  "subtitles.better-z1.zombie_king.ambient": "Zombie King groans",
+  "subtitles.better-z1.zombie_king.death": "Zombie King falls"
 }

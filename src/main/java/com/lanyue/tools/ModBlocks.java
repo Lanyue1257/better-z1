@@ -1,6 +1,7 @@
 package com.lanyue.tools;
 
 import com.lanyue.tools.block.PoweredTntBlock;
+import com.lanyue.tools.block.ZombieAltarBlock;
 import com.lanyue.tools.entity.NuclearPrimedTnt;
 import com.lanyue.tools.entity.WitherPrimedTnt;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
@@ -71,14 +72,31 @@ public final class ModBlocks {
             new BlockItem(WITHER_TNT, new Item.Properties())
     );
 
+    /**
+     * 召唤祭坛：手持「僵王之眼」右键触发（扣 1 个眼 + 粒子 + 音效 + 5 分钟冷却）。
+     * 不可破坏：strength(-1, 3600000) 和原版基岩同一档，玩家挖不掉、爆炸也炸不飞。
+     */
+    public static final Block ZOMBIE_ALTAR = Registry.register(
+            BuiltInRegistries.BLOCK,
+            BetterZ1.id("zombie_altar"),
+            new ZombieAltarBlock(BlockBehaviour.Properties.copy(Blocks.OBSIDIAN)
+                    .strength(-1.0F, 3600000.0F)
+                    .lightLevel(s -> 7))
+    );
+    public static final Item ZOMBIE_ALTAR_ITEM = Registry.register(
+            BuiltInRegistries.ITEM,
+            BetterZ1.id("zombie_altar"),
+            new BlockItem(ZOMBIE_ALTAR, new Item.Properties())
+    );
+
     private ModBlocks() {
     }
-
     public static void register() {
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
                 .register(entries -> {
                     entries.accept(BLOODY_IRON_BLOCK_ITEM);
                     entries.accept(FROST_GIANT_BONE_ITEM);
+                    entries.accept(ZOMBIE_ALTAR_ITEM);
                 });
         // 原版 TNT 在「红石方块」页
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
