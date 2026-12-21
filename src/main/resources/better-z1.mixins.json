@@ -1,12 +1,17 @@
 {
-	"required": true,
-	"package": "com.lanyue.tools.mixin",
-	"compatibilityLevel": "JAVA_17",
-	"mixins": [],
-	"injectors": {
-		"defaultRequire": 1
-	},
-	"overwrites": {
-		"requireAnnotations": true
-	}
+  "required": true,
+  "package": "com.lanyue.tools.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+    "AnvilSanitizeMixin",
+    "CreeperExplosionMixin",
+    "KingEnchantNameColorMixin",
+    "UnbreakableHurtMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
 }

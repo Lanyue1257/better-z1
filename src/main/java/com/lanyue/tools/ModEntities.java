@@ -55,7 +55,7 @@ public final class ModEntities {
             BuiltInRegistries.ENTITY_TYPE,
             BetterZ1.id("zombie_king"),
             EntityType.Builder.of(ZombieKing::new, MobCategory.MONSTER)
-                    .sized(1.1F, 3.0F)
+                    .sized(0.8F, 3.0F)
                     .fireImmune()
                     .clientTrackingRange(10)
                     .build("zombie_king")
@@ -151,7 +151,7 @@ public final class ModEntities {
                     .build("small_spider")
     );
 
-    /** 蛛母：原版蜘蛛的 1.5 倍体型（2.1×1.35），血 24、伤害不变，死亡放 4 只小蜘蛛 */
+    /** 蛛母：原版蜘蛛的 1.5 倍体型（2.1×1.35），30 血、3.5 伤害、2 点护甲，死亡放 4 只小蜘蛛 */
     public static final EntityType<SpiderMother> SPIDER_MOTHER = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             BetterZ1.id("spider_mother"),
@@ -161,7 +161,7 @@ public final class ModEntities {
                     .build("spider_mother")
     );
 
-    /** 大蛛母：蛛母的 3 倍体型（4.2×2.7），血 48、伤害 3.5，死亡放 2 只蛛母 + 8 只小蜘蛛 */
+    /** 大蛛母：蛛母的 3 倍体型（4.2×2.7），血 48、伤害 4.5、护甲 4，死亡放 2 只蛛母 + 8 只小蜘蛛 */
     public static final EntityType<GreatSpiderMother> GREAT_SPIDER_MOTHER = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             BetterZ1.id("great_spider_mother"),
@@ -171,7 +171,7 @@ public final class ModEntities {
                     .build("great_spider_mother")
     );
 
-    /** 巨毒蜘蛛：原版洞穴蜘蛛的 1.5 倍（0.7×0.5 → 1.05×0.75），血 34、护甲 10、伤害 3 */
+    /** 巨毒蜘蛛：原版洞穴蜘蛛的 1.5 倍（0.7×0.5 → 1.05×0.75），血 34、伤害 5、护甲 12 */
     public static final EntityType<GiantVenomSpider> GIANT_VENOM_SPIDER = Registry.register(
             BuiltInRegistries.ENTITY_TYPE,
             BetterZ1.id("giant_venom_spider"),

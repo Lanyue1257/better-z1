@@ -92,18 +92,6 @@ public final class ModBlocks {
     private ModBlocks() {
     }
     public static void register() {
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.BUILDING_BLOCKS)
-                .register(entries -> {
-                    entries.accept(BLOODY_IRON_BLOCK_ITEM);
-                    entries.accept(FROST_GIANT_BONE_ITEM);
-                    entries.accept(ZOMBIE_ALTAR_ITEM);
-                });
-        // 原版 TNT 在「红石方块」页
-        ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.REDSTONE_BLOCKS)
-                .register(entries -> {
-                    entries.accept(NUCLEAR_TNT_ITEM);
-                    entries.accept(WITHER_TNT_ITEM);
-                });
         BetterZ1.LOGGER.info("已注册染血的铁块、寒冰巨骨、核能TNT、凋零TNT");
     }
 }

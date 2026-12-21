@@ -246,11 +246,6 @@ public class ZombieAltarBlock extends Block {
         level.sendParticles(ParticleTypes.EXPLOSION_EMITTER, cx, cy + 0.9D, cz, 2, 0.4D, 0.7D, 0.4D, 0.0D);
         level.sendParticles(ParticleTypes.SOUL, cx, cy + 0.8D, cz, 90, 0.6D, 1.2D, 0.6D, 0.03D);
         level.sendParticles(ParticleTypes.SMOKE, cx, cy + 0.4D, cz, 40, 0.9D, 0.5D, 0.9D, 0.02D);
-
-        for (ServerPlayer p : level.getPlayers(p -> p.distanceToSqr(cx, cy, cz) < 48.0D * 48.0D)) {
-            p.displayClientMessage(
-                    Component.translatable("block.better-z1.zombie_altar.summoned"), true);
-        }
     }
 
     /** 祭坛上方 3 格必须是可替换的空位 */

@@ -31,10 +31,10 @@
               "function": "minecraft:looting_enchant"
             },
             {
-              "function": "minecraft:limit",
+              "function": "minecraft:limit_count",
               "limit": {
                 "min": 1.0,
-                "max": 5.0
+                "max": 2.0
               }
             }
           ]

@@ -21,8 +21,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * 普通款血眼僵尸（杂兵）。
- * 只会随机沾 1~3 件皮甲/金甲；穿全套铁甲、持铁剑的精英款是 {@link SoldierZombie}（士兵僵尸）。
+ * 普通款血眼僵尸（杂兵）。 * 只会随机沾 1~3 件皮甲/金甲；穿全套铁甲、持铁剑的精英款是 {@link SoldierZombie}（士兵僵尸）。
  */
 public class BloodZombie extends Zombie {
     /** 自然生成时穿皮甲/金甲的概率（原版随机护甲照旧保留，这层只提高自选甲的出场率） */

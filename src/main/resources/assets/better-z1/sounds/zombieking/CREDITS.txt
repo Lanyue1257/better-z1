@@ -46,3 +46,11 @@
 来源: https://freesound.org/people/LittleRobotSoundFactory/sounds/316255/
 许可: Creative Commons Attribution 4.0 (CC BY 4.0)
 改动: 重采样至 44.1 kHz、降调 0.78、峰值归一化、首尾淡入淡出。
+
+文件: sounds/zombieking/roar.ogg
+原名: Monster Roar_8.mp3
+作者: mitchanary
+来源: https://freesound.org/people/mitchanary/sounds/505131/
+许可: Creative Commons Attribution 4.0 (CC BY 4.0)
+       https://creativecommons.org/licenses/by/4.0/
+改动: 转单声道、44.1 kHz、峰值归一化 0.92。

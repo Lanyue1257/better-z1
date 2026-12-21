@@ -17,6 +17,8 @@ import software.bernie.geckolib.renderer.layer.GeoRenderLayer;
 public class ZombieKingGlowLayer extends GeoRenderLayer<ZombieKing> {
     private static final ResourceLocation GLOW =
             new ResourceLocation("better-z1", "textures/entity/zombie_king_glow.png");
+    private static final ResourceLocation GLOW_RED =
+            new ResourceLocation("better-z1", "textures/entity/zombie_king_glow_red.png");
 
     public ZombieKingGlowLayer(GeoRenderer<ZombieKing> renderer) {
         super(renderer);
@@ -26,9 +28,14 @@ public class ZombieKingGlowLayer extends GeoRenderLayer<ZombieKing> {
     public void render(PoseStack poseStack, ZombieKing animatable, BakedGeoModel model,
                        RenderType renderType, MultiBufferSource bufferSource,
                        VertexConsumer buffer, float partialTick, int packedLight, int packedOverlay) {
-        RenderType glowType = RenderType.eyes(GLOW);
+        ResourceLocation tex = animatable.isEnraged() ? GLOW_RED : GLOW;
+        float alpha = 1.0F - animatable.deathFadeProgress(partialTick);
+        if (alpha <= 0.02F) {
+            return;
+        }
+        RenderType glowType = RenderType.eyes(tex);
         VertexConsumer glowBuffer = bufferSource.getBuffer(glowType);
         getRenderer().reRender(model, poseStack, bufferSource, animatable, glowType, glowBuffer,
-                partialTick, packedLight, packedOverlay, 1F, 1F, 1F, 1F);
+                partialTick, packedLight, packedOverlay, 1F, 1F, 1F, alpha);
     }
 }

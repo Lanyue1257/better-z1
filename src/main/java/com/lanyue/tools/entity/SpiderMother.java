@@ -14,7 +14,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 
 /**
- * 蛛母：原版蜘蛛的放大版（1.5 倍体型、24 血、伤害不变），三套配色和黑 / 深红 / 深绿，
+ * 蛛母：原版蜘蛛的放大版（1.5 倍体型、30 血、3.5 伤害、2 点护甲），三套配色和黑 / 深红 / 深绿，
  * 白天（亮度依赖值 ≥ 0.5，和原版蜘蛛的索敌判定同一个阈值）不主动攻击玩家，
  * 死亡时在尸体周围放出 4 只小蜘蛛。
  *
@@ -25,8 +25,12 @@ import net.minecraft.world.level.ServerLevelAccessor;
  * <p>和原版一样不调用 {@code super.finalizeSpawn}，避开蜘蛛骑士和随机药水效果。</p>
  */
 public class SpiderMother extends Spider {
-    /** 原版蜘蛛 16 血，1.5 倍 */
-    public static final double MAX_HEALTH = 24.0D;
+    /** 30 血 */
+    public static final double MAX_HEALTH = 30.0D;
+    /** 原版蜘蛛 2 点 + 1.5 */
+    public static final double ATTACK_DAMAGE = 3.5D;
+    /** 2 点护甲（约减伤 8%） */
+    public static final double ARMOR = 2.0D;
     /** 死亡时放出的小蜘蛛数量 */
     public static final int BABY_COUNT = 4;
     /** 配色数量：黑 / 深红 / 深绿 */
@@ -100,12 +104,24 @@ public class SpiderMother extends Spider {
 
     private void applyStats() {
         setAttributeBaseValue(Attributes.MAX_HEALTH, maxHealth());
+        setAttributeBaseValue(Attributes.ATTACK_DAMAGE, attackDamage());
+        setAttributeBaseValue(Attributes.ARMOR, armorValue());
         setHealth(getMaxHealth());
     }
 
-    /** 血量上限，子类可以覆盖（大蛛母是 3 倍，48 血） */
+    /** 血量上限，子类可以覆盖（大蛛母是 48 血） */
     protected double maxHealth() {
         return MAX_HEALTH;
+    }
+
+    /** 攻击力，子类可以覆盖 */
+    protected double attackDamage() {
+        return ATTACK_DAMAGE;
+    }
+
+    /** 护甲，子类可以覆盖（大蛛母保持 0） */
+    protected double armorValue() {
+        return ARMOR;
     }
 
     private void setAttributeBaseValue(Attribute attribute, double value) {

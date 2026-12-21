@@ -1,10 +1,13 @@
 package com.lanyue.tools;
 
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.world.item.CreativeModeTabs;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
@@ -82,8 +85,12 @@ public final class ModItems {
 	);
 	/** 蜘蛛精的眼睛：末影之眼的换色版（中心蓝 / 内圈黑白 / 外圈绿） */
 	public static final Item SPIDER_FAIRY_EYE = new Item(new Item.Properties());
-	/** 僵王掉落：真正的下界合金剑（数值与下界合金剑一致，3 附加伤害 / 1.6 攻速） */
-	public static final Item BLOODY_NETHERITE_SWORD = new SwordItem(
+	/** 专属附魔书：保护 V（右键给另一只手的装备打上，绕过原版铁砧上限） */
+	public static final Item PROTECTION_V_BOOK = new com.lanyue.tools.item.ProtectionBookItem(
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)
+	);
+	/** 僵王掉落：真正的下界合金剑（数值与下界合金剑一致，3 附加伤害 / 1.6 攻速），永不磨损 */
+	public static final Item BLOODY_NETHERITE_SWORD = new com.lanyue.tools.item.UnbreakableSwordItem(
 			Tiers.NETHERITE, 3, -2.4F, new Item.Properties()
 	);
 
@@ -121,42 +128,50 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("giant_venom_spider_spawn_egg"), GIANT_VENOM_SPIDER_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("spider_fairy_eye"), SPIDER_FAIRY_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("protection_v_book"), PROTECTION_V_BOOK);
 
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.INGREDIENTS)
-				.register(entries -> {
-					entries.accept(BLOOD_PEARL);
-					entries.accept(BLOODY_IRON_INGOT);
-					entries.accept(FROST_MARROW);
-					entries.accept(FROST_BONE);
-					entries.accept(BONE_NEEDLE);
-					entries.accept(FAR_BONE);
-					entries.accept(ADVANCED_GUNPOWDER);
-					entries.accept(NUCLEAR_DUST);
-					entries.accept(WITHER_DUST);
-					entries.accept(STICKY_STRING);
-					entries.accept(CRIMSON_SPIDER_EYE);
-					entries.accept(VENOM_GLAND);
-					entries.accept(SPIDER_FAIRY_EYE);
-					entries.accept(LORD_BLOOD);
-					entries.accept(ZOMBIE_KING_EYE);
-				});
-		ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.SPAWN_EGGS)
-				.register(entries -> {
-					entries.accept(BLOOD_ZOMBIE_SPAWN_EGG);
-					entries.accept(SOLDIER_ZOMBIE_SPAWN_EGG);
-					entries.accept(ZOMBIE_LORD_SPAWN_EGG);
-					entries.accept(SKELETON_DEADLY_SPAWN_EGG);
-					entries.accept(SMALL_SKELETON_SPAWN_EGG);
-					entries.accept(ACE_SNIPER_SPAWN_EGG);
-					entries.accept(HELL_CREEPER_SPAWN_EGG);
-					entries.accept(NUCLEAR_CREEPER_SPAWN_EGG);
-					entries.accept(GHOST_CREEPER_SPAWN_EGG);
-					entries.accept(SMALL_SPIDER_SPAWN_EGG);
-					entries.accept(SPIDER_MOTHER_SPAWN_EGG);
-					entries.accept(GREAT_SPIDER_MOTHER_SPAWN_EGG);
-					entries.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
-					entries.accept(ZOMBIE_KING_SPAWN_EGG);
-				});
+		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BetterZ1.id("z1"), FabricItemGroup.builder()
+				.title(Component.translatable("itemGroup.better-z1.z1"))
+				.icon(() -> new ItemStack(BLOODY_NETHERITE_SWORD))
+				.displayItems((params, out) -> {
+					out.accept(BLOODY_NETHERITE_SWORD);
+					out.accept(PROTECTION_V_BOOK);
+					out.accept(BLOOD_PEARL);
+					out.accept(BLOODY_IRON_INGOT);
+					out.accept(FROST_MARROW);
+					out.accept(FROST_BONE);
+					out.accept(BONE_NEEDLE);
+					out.accept(FAR_BONE);
+					out.accept(ADVANCED_GUNPOWDER);
+					out.accept(NUCLEAR_DUST);
+					out.accept(WITHER_DUST);
+					out.accept(STICKY_STRING);
+					out.accept(CRIMSON_SPIDER_EYE);
+					out.accept(VENOM_GLAND);
+					out.accept(SPIDER_FAIRY_EYE);
+					out.accept(LORD_BLOOD);
+					out.accept(ZOMBIE_KING_EYE);
+					out.accept(ModBlocks.BLOODY_IRON_BLOCK_ITEM);
+					out.accept(ModBlocks.FROST_GIANT_BONE_ITEM);
+					out.accept(ModBlocks.ZOMBIE_ALTAR_ITEM);
+					out.accept(ModBlocks.NUCLEAR_TNT_ITEM);
+					out.accept(ModBlocks.WITHER_TNT_ITEM);
+					out.accept(BLOOD_ZOMBIE_SPAWN_EGG);
+					out.accept(SOLDIER_ZOMBIE_SPAWN_EGG);
+					out.accept(ZOMBIE_KING_SPAWN_EGG);
+					out.accept(ZOMBIE_LORD_SPAWN_EGG);
+					out.accept(SKELETON_DEADLY_SPAWN_EGG);
+					out.accept(SMALL_SKELETON_SPAWN_EGG);
+					out.accept(ACE_SNIPER_SPAWN_EGG);
+					out.accept(HELL_CREEPER_SPAWN_EGG);
+					out.accept(NUCLEAR_CREEPER_SPAWN_EGG);
+					out.accept(GHOST_CREEPER_SPAWN_EGG);
+					out.accept(SMALL_SPIDER_SPAWN_EGG);
+					out.accept(SPIDER_MOTHER_SPAWN_EGG);
+					out.accept(GREAT_SPIDER_MOTHER_SPAWN_EGG);
+					out.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
+				})
+				.build());
 
 		BetterZ1.LOGGER.info("ModItems 已加载");
 	}

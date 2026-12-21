@@ -1,6 +1,7 @@
 package com.lanyue.tools.entity;
 
 import com.lanyue.tools.BetterZ1;
+import com.lanyue.tools.CreeperBlastRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -44,9 +45,19 @@ public class NuclearCreeper extends Creeper {
     private static final int CLOUD_DURATION = 200;
     /** 毒雾粒子颜色：黄绿 */
     private static final int POISON_COLOR = 0x9BD12A;
+    /** 自己自爆而死（不是玩家击杀）时，整份战利品都不发 */
+    private boolean selfDestructed;
 
     public NuclearCreeper(EntityType<? extends NuclearCreeper> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Override
+    protected void dropAllDeathLoot(net.minecraft.world.damagesource.DamageSource source) {
+        if (this.selfDestructed) {
+            return;
+        }
+        super.dropAllDeathLoot(source);
     }
 
     @Override
@@ -68,22 +79,33 @@ public class NuclearCreeper extends Creeper {
         // 这里至少把坑洞和毒雾补上，保证效果不会"什么都没有"
         if (!level().isClientSide && aliveBefore && !isAlive()
                 && getSwelling(1.0F) >= PRE_EXPLODE_SWELL) {
-            scorchCrater(x, y, z);
-            poisonCloud(x, y, z);
+            if (CreeperBlastRules.leavesFire(level())) {
+                scorchCrater(x, y, z);
+            }
+            if (CreeperBlastRules.leavesCloud(level())) {
+                poisonCloud(x, y, z);
+            }
         }
     }
 
     /** 自己炸一次：更大威力 + 更大的坑 + 半径 5 格的中毒 I */
     private void nuclearBlast() {
+        // 自爆死亡不算玩家击杀：不给任何掉落
+        this.selfDestructed = true;
         Level level = level();
         double x = getX();
         double y = getY();
         double z = getZ();
         float power = isPowered() ? EXPLOSION_RADIUS * 2.0F : EXPLOSION_RADIUS;
 
-        level.explode(this, x, y, z, power, Level.ExplosionInteraction.MOB);
-        scorchCrater(x, y, z);
-        poisonCloud(x, y, z);
+        // 简单/普通只伤人不拆家，困难照旧
+        level.explode(this, x, y, z, power, CreeperBlastRules.explosionInteraction(level));
+        if (CreeperBlastRules.leavesFire(level)) {
+            scorchCrater(x, y, z);
+        }
+        if (CreeperBlastRules.leavesCloud(level)) {
+            poisonCloud(x, y, z);
+        }
         BetterZ1.LOGGER.info("核能苦力怕在 {} 自爆，威力 {}", blockPosition(), power);
 
         // 正常死亡：掉落、死亡音效、尸体消失都交给原版流程

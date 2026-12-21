@@ -1,0 +1,27 @@
+{
+  "parent": "better-z1:zombie_lord",
+  "display": {
+    "icon": {
+      "item": "better-z1:zombie_king_eye"
+    },
+    "title": {
+      "translate": "advancements.better-z1.reiner_braun.title"
+    },
+    "description": {
+      "translate": "advancements.better-z1.reiner_braun.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true
+  },
+  "criteria": {
+    "kill_zombie_king": {
+      "trigger": "minecraft:player_killed_entity",
+      "conditions": {
+        "entity": {
+          "type": "better-z1:zombie_king"
+        }
+      }
+    }
+  }
+}

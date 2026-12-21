@@ -51,3 +51,6 @@ backups/
 preview/
 sounds_src/
 blockbench/
+
+# 本机构建脚本（写死了本机 JDK / mods 路径，只在自己电脑上用）
+build-and-deploy.bat

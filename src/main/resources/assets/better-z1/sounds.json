@@ -43,5 +43,15 @@
         "attenuation_distance": 32
       }
     ]
+  },
+  "entity.zombieking.roar": {
+    "category": "hostile",
+    "subtitle": "subtitles.better-z1.zombie_king.roar",
+    "sounds": [
+      {
+        "name": "better-z1:zombieking/roar",
+        "attenuation_distance": 48
+      }
+    ]
   }
 }

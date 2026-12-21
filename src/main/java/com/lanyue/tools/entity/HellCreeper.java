@@ -1,8 +1,8 @@
 package com.lanyue.tools.entity;
 
+import com.lanyue.tools.CreeperBlastRules;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Direction;
-import net.minecraft.util.RandomSource;
+import net.minecraft.core.Direction;import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Creeper;
 import net.minecraft.world.level.Level;
@@ -45,7 +45,9 @@ public class HellCreeper extends Creeper {
         }
 
         if (aliveBefore && !isAlive() && getSwelling(1.0F) >= EXPLODED_SWELL) {
-            igniteCrater(x, y, z);
+            if (CreeperBlastRules.leavesFire(level())) {
+                igniteCrater(x, y, z);
+            }
         }
     }
 

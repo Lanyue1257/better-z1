@@ -23,6 +23,10 @@ public final class ModSounds {
     public static final SoundEvent ZOMBIE_KING_DEATH = SoundEvent.createVariableRangeEvent(
             new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.death"));
 
+    /** 僵王半血怒吼：大招起手那一声咆哮 */
+    public static final SoundEvent ZOMBIE_KING_ROAR = SoundEvent.createVariableRangeEvent(
+            new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.roar"));
+
     private ModSounds() {
     }
 
@@ -33,5 +37,7 @@ public final class ModSounds {
                 new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.ambient"), ZOMBIE_KING_AMBIENT);
         Registry.register(BuiltInRegistries.SOUND_EVENT,
                 new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.death"), ZOMBIE_KING_DEATH);
+        Registry.register(BuiltInRegistries.SOUND_EVENT,
+                new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.roar"), ZOMBIE_KING_ROAR);
     }
 }

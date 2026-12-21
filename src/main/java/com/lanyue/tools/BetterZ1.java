@@ -45,6 +45,7 @@ public class BetterZ1 implements ModInitializer {
 		ModSounds.register();
 		ModEntities.register();
 		ModBlocks.register();
+		ModParticles.register();
 
 		// 祭坛的召唤延迟与冷却睁眼都靠这个每 tick 检查（状态存在 AltarData 里，重启不丢）
 		ServerTickEvents.START_SERVER_TICK.register(com.lanyue.tools.block.ZombieAltarBlock::onServerTick);
@@ -145,7 +146,10 @@ public class BetterZ1 implements ModInitializer {
 
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.BLOOD_ZOMBIE,
-				Zombie.createAttributes().add(Attributes.ATTACK_DAMAGE, 4.0D)
+				Zombie.createAttributes()
+						.add(Attributes.MAX_HEALTH, 25.0D)
+						.add(Attributes.ATTACK_DAMAGE, 5.0D)
+						.add(Attributes.ARMOR, 3.0D)
 		);
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.SOLDIER_ZOMBIE,
@@ -155,7 +159,7 @@ public class BetterZ1 implements ModInitializer {
 				ModEntities.ZOMBIE_LORD,
 				Zombie.createAttributes().add(Attributes.ATTACK_DAMAGE, 6.0D)
 		);
-		// 僵王：500 血、12 点伤害、10 点护甲、80% 击退抗性
+		// 僵王：300 血、16.2 点伤害、10 点护甲、100% 击退抗性
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.ZOMBIE_KING,
 				Zombie.createAttributes()
@@ -171,18 +175,23 @@ public class BetterZ1 implements ModInitializer {
 						.add(Attributes.MAX_HEALTH, SmallSpider.MAX_HEALTH)
 						.add(Attributes.ATTACK_DAMAGE, SmallSpider.ATTACK_DAMAGE)
 		);
+		// 蛛母：30 血、3.5 点伤害、2 点护甲
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.SPIDER_MOTHER,
 				Spider.createAttributes()
 						.add(Attributes.MAX_HEALTH, SpiderMother.MAX_HEALTH)
+						.add(Attributes.ATTACK_DAMAGE, SpiderMother.ATTACK_DAMAGE)
+						.add(Attributes.ARMOR, SpiderMother.ARMOR)
 		);
+		// 大蛛母：48 血、4.5 点伤害、4 点护甲
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.GREAT_SPIDER_MOTHER,
 				Spider.createAttributes()
 						.add(Attributes.MAX_HEALTH, GreatSpiderMother.MAX_HEALTH)
 						.add(Attributes.ATTACK_DAMAGE, GreatSpiderMother.ATTACK_DAMAGE)
+						.add(Attributes.ARMOR, GreatSpiderMother.ARMOR)
 		);
-		// 巨毒蜘蛛：34 血、3 点伤害、10 点护甲
+		// 巨毒蜘蛛：34 血、5 点伤害、12 点护甲
 		FabricDefaultAttributeRegistry.register(
 				ModEntities.GIANT_VENOM_SPIDER,
 				CaveSpider.createAttributes()
@@ -347,6 +356,7 @@ public class BetterZ1 implements ModInitializer {
 				1
 		);
 
+		com.lanyue.tools.enchant.ModEnchantments.register();
 		ModItems.register();
 		LOGGER.info("Better Z1 已加载");
 	}

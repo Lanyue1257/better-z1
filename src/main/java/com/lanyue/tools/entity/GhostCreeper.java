@@ -1,6 +1,7 @@
 package com.lanyue.tools.entity;
 
 import com.lanyue.tools.BetterZ1;
+import com.lanyue.tools.CreeperBlastRules;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -49,9 +50,19 @@ public class GhostCreeper extends Creeper {
     private static final double MAX_HEALTH = 50.0D;
     /** 和僵尸领主、王牌狙击手一样，自然生成时再额外筛一次 */
     private static final float NATURAL_SPAWN_CHANCE = 0.5F;
+    /** 自己自爆而死（不是玩家击杀）时，整份战利品都不发 */
+    private boolean selfDestructed;
 
     public GhostCreeper(EntityType<? extends GhostCreeper> entityType, Level level) {
         super(entityType, level);
+    }
+
+    @Override
+    protected void dropAllDeathLoot(net.minecraft.world.damagesource.DamageSource source) {
+        if (this.selfDestructed) {
+            return;
+        }
+        super.dropAllDeathLoot(source);
     }
 
     @Override
@@ -81,22 +92,33 @@ public class GhostCreeper extends Creeper {
         // 兜底：万一没抢到，原版已经炸完了，这里至少把坑和凋零雾补上
         if (!level().isClientSide && aliveBefore && !isAlive()
                 && getSwelling(1.0F) >= PRE_EXPLODE_SWELL) {
-            scorchCrater(x, y, z);
-            witherCloud(x, y, z);
+            if (CreeperBlastRules.leavesFire(level())) {
+                scorchCrater(x, y, z);
+            }
+            if (CreeperBlastRules.leavesCloud(level())) {
+                witherCloud(x, y, z);
+            }
         }
     }
 
     /** 自己炸一次：威力 6.0 + 大坑 + 半径 10 格凋零 I */
     private void ghostBlast() {
+        // 自爆死亡不算玩家击杀：不给任何掉落
+        this.selfDestructed = true;
         Level level = level();
         double x = getX();
         double y = getY();
         double z = getZ();
         float power = isPowered() ? EXPLOSION_RADIUS * 2.0F : EXPLOSION_RADIUS;
 
-        level.explode(this, x, y, z, power, Level.ExplosionInteraction.MOB);
-        scorchCrater(x, y, z);
-        witherCloud(x, y, z);
+        // 简单/普通只伤人不拆家，困难照旧
+        level.explode(this, x, y, z, power, CreeperBlastRules.explosionInteraction(level));
+        if (CreeperBlastRules.leavesFire(level)) {
+            scorchCrater(x, y, z);
+        }
+        if (CreeperBlastRules.leavesCloud(level)) {
+            witherCloud(x, y, z);
+        }
         BetterZ1.LOGGER.info("鬼怕在 {} 自爆，威力 {}", blockPosition(), power);
 
         kill();
