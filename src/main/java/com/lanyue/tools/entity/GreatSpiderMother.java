@@ -27,6 +27,7 @@ public class GreatSpiderMother extends SpiderMother {
 
     public GreatSpiderMother(EntityType<? extends GreatSpiderMother> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 50;
     }
 
     @Override
@@ -42,6 +43,12 @@ public class GreatSpiderMother extends SpiderMother {
     @Override
     protected double armorValue() {
         return ARMOR;
+    }
+
+    /** 3 倍模型、碰撞箱 4.2 宽，前肢够得到人的距离约 3.4 格 */
+    @Override
+    protected double maxAttackReach() {
+        return 4.2D;
     }
 
     @Override

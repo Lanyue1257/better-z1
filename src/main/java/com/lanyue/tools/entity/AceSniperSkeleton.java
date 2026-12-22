@@ -43,6 +43,7 @@ public class AceSniperSkeleton extends Skeleton {
 
     public AceSniperSkeleton(EntityType<? extends Skeleton> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 100;
     }
 
     @Override

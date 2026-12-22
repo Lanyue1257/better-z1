@@ -9,6 +9,7 @@ import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.SpawnGroupData;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.MeleeAttackGoal;
 import net.minecraft.world.entity.monster.Spider;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
@@ -41,6 +42,17 @@ public class SpiderMother extends Spider {
 
     public SpiderMother(EntityType<? extends SpiderMother> entityType, Level level) {
         super(entityType, level);
+        this.xpReward *= 5;
+        // 蛛母的碰撞箱被放大到了 2.1 宽，原版 MeleeAttackGoal 按宽度算出来的攻击距离是 4.3 格，
+        // 会隔着两格就在半空中撕咬。换成带距离上限的版本，让开咬位置回到前肢真正够得到的地方。
+        this.goalSelector.removeAllGoals(goal -> goal instanceof MeleeAttackGoal
+                && !(goal instanceof CappedMeleeAttackGoal));
+        this.goalSelector.addGoal(4, new CappedMeleeAttackGoal(this, 1.0D, true, maxAttackReach()));
+    }
+
+    /** 开咬的最远距离（格），子类可以覆盖（大蛛母模型更大，要给得多一点） */
+    protected double maxAttackReach() {
+        return 2.6D;
     }
 
     @Override

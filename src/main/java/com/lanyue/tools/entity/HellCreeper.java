@@ -29,6 +29,7 @@ public class HellCreeper extends Creeper {
 
     public HellCreeper(EntityType<? extends HellCreeper> entityType, Level level) {
         super(entityType, level);
+        this.xpReward *= 5;
     }
 
     @Override

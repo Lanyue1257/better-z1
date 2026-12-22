@@ -54,6 +54,7 @@ public class GiantVenomSpider extends CaveSpider {
 
     public GiantVenomSpider(EntityType<? extends GiantVenomSpider> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 100;
         this.targetSelector.removeAllGoals(goal -> true);
         this.targetSelector.addGoal(1, new HurtByTargetGoal(this));
         this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));

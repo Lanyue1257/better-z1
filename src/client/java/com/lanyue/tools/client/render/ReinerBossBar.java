@@ -4,8 +4,10 @@ import com.lanyue.tools.entity.ZombieKing;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.fabricmc.fabric.api.client.rendering.v1.HudRenderCallback;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
@@ -37,8 +39,17 @@ public final class ReinerBossBar {
     private static final int SLOT_Y1 = 86;
     private static final int SLOT_Y2 = 122;
 
-    /** 顶部留白：名字画在血条上方 */
-    private static final int BAR_Y = 4;
+    /** 顶部留白：血条整体贴屏幕顶部，尽量别挡视线 */
+    private static final int BAR_Y = 6;
+    /**
+     * 名字的 y（GUI 坐标）：跟着血条走，贴在框顶内侧 1 像素。
+     * 中央尖顶贴图 y≈60 -> 相对血条顶约 11.7，字高 9，所以 1~9 刚好压不到装饰。
+     */
+    private static final int NAME_Y = BAR_Y + 1;
+    /** 名字颜色：朱红 #FF6B5A，不带任何阴影 */
+    private static final int NAME_COLOR = 0xFFFF6B5A;
+    private static final Component NAME =
+            Component.literal("莱纳 布朗").withStyle(ChatFormatting.BOLD);
 
     /** 残影用的滞后血量 */
     private static float lag = 1.0F;
@@ -84,6 +95,10 @@ public final class ReinerBossBar {
         }
 
         drawBar(gui, x, y, progress, lag);
+
+        // 名字：始终居中于屏幕（也就是血条中心），不跟着颤抖抖
+        int nameW = mc.font.width(NAME);
+        gui.drawString(mc.font, NAME, (screenW - nameW) / 2, NAME_Y, NAME_COLOR, false);
 
         RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
     }

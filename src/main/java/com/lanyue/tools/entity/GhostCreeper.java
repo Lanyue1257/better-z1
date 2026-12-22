@@ -55,6 +55,7 @@ public class GhostCreeper extends Creeper {
 
     public GhostCreeper(EntityType<? extends GhostCreeper> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 100;
     }
 
     @Override

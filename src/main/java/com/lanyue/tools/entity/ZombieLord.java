@@ -50,6 +50,7 @@ public class ZombieLord extends Zombie {
 
     public ZombieLord(EntityType<? extends Zombie> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 100;
     }
 
     @Override

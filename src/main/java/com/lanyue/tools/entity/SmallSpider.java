@@ -37,6 +37,7 @@ public class SmallSpider extends Spider {
 
     public SmallSpider(EntityType<? extends SmallSpider> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 5;
         // 原版蜘蛛的目标选择器只在"亮度依赖值 < 0.5"时才锁玩家（白天完全不理人）。
         // 小蜘蛛是蛛母放出来的崽，永远敌对：把蜘蛛那套目标整组换掉，换成不看亮度的锁玩家。
         this.targetSelector.removeAllGoals(goal -> true);

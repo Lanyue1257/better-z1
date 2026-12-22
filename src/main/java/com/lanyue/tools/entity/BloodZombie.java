@@ -34,6 +34,7 @@ public class BloodZombie extends Zombie {
 
     public BloodZombie(EntityType<? extends Zombie> entityType, Level level) {
         super(entityType, level);
+        this.xpReward *= 5;
     }
 
     @Override

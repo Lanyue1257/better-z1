@@ -236,7 +236,7 @@ public class ZombieKing extends Zombie implements GeoEntity {
         super(entityType, level);
         setPersistenceRequired();
         setBaby(false);
-        this.xpReward = 500;
+        this.xpReward = 2500;
         // 大个子容易卡节点，给寻路多留搜索余量
         this.getNavigation().setMaxVisitedNodesMultiplier(4.0F);
         // 走路直接跨上 1 格方块，不用跳

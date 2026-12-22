@@ -50,6 +50,7 @@ public class NuclearCreeper extends Creeper {
 
     public NuclearCreeper(EntityType<? extends NuclearCreeper> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 50;
     }
 
     @Override

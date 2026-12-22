@@ -30,6 +30,7 @@ public class SmallSkeleton extends Skeleton {
 
     public SmallSkeleton(EntityType<? extends Skeleton> entityType, Level level) {
         super(entityType, level);
+        this.xpReward = 50;
     }
 
     @Override

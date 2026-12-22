@@ -53,5 +53,25 @@
         "attenuation_distance": 48
       }
     ]
+  },
+  "entity.angel_enderman.cast": {
+    "category": "hostile",
+    "subtitle": "subtitles.better-z1.angel_enderman.cast",
+    "sounds": [
+      {
+        "name": "better-z1:angel/cast",
+        "attenuation_distance": 32
+      }
+    ]
+  },
+  "entity.angel_enderman.cast_pew": {
+    "category": "hostile",
+    "subtitle": "subtitles.better-z1.angel_enderman.cast",
+    "sounds": [
+      {
+        "name": "better-z1:angel/cast_pew",
+        "attenuation_distance": 32
+      }
+    ]
   }
 }

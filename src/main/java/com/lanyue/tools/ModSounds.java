@@ -27,6 +27,14 @@ public final class ModSounds {
     public static final SoundEvent ZOMBIE_KING_ROAR = SoundEvent.createVariableRangeEvent(
             new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.roar"));
 
+    /** 天使末影人发射光球：上扬的「咻」激光声 */
+    public static final SoundEvent ANGEL_CAST = SoundEvent.createVariableRangeEvent(
+            new ResourceLocation(BetterZ1.MOD_ID, "entity.angel_enderman.cast"));
+
+    /** 备选方案：经典下滑「pew」激光声，想换时把 AngelEnderman 里的引用改到这里就行 */
+    public static final SoundEvent ANGEL_CAST_PEW = SoundEvent.createVariableRangeEvent(
+            new ResourceLocation(BetterZ1.MOD_ID, "entity.angel_enderman.cast_pew"));
+
     private ModSounds() {
     }
 
@@ -39,5 +47,9 @@ public final class ModSounds {
                 new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.death"), ZOMBIE_KING_DEATH);
         Registry.register(BuiltInRegistries.SOUND_EVENT,
                 new ResourceLocation(BetterZ1.MOD_ID, "entity.zombieking.roar"), ZOMBIE_KING_ROAR);
+        Registry.register(BuiltInRegistries.SOUND_EVENT,
+                new ResourceLocation(BetterZ1.MOD_ID, "entity.angel_enderman.cast"), ANGEL_CAST);
+        Registry.register(BuiltInRegistries.SOUND_EVENT,
+                new ResourceLocation(BetterZ1.MOD_ID, "entity.angel_enderman.cast_pew"), ANGEL_CAST_PEW);
     }
 }

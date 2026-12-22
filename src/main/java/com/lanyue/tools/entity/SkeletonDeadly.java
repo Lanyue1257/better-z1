@@ -25,6 +25,7 @@ public class SkeletonDeadly extends Skeleton {
 
     public SkeletonDeadly(EntityType<? extends Skeleton> entityType, Level level) {
         super(entityType, level);
+        this.xpReward *= 5;
     }
 
     @Override

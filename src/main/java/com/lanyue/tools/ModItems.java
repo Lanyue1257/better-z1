@@ -5,6 +5,9 @@ import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -26,6 +29,30 @@ public final class ModItems {
 	);
 	public static final Item SOLDIER_ZOMBIE_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.SOLDIER_ZOMBIE, 0x4A4D53, 0xB01818, new Item.Properties()
+	);
+	/** 血眼尸壳刷怪蛋：配色照血眼僵尸 */
+	public static final Item BLOOD_HUSK_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.BLOOD_HUSK, 0x26040A, 0xBE1B2E, new Item.Properties()
+	);
+	/** 士兵尸壳刷怪蛋：配色照士兵僵尸 */
+	public static final Item SOLDIER_HUSK_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SOLDIER_HUSK, 0x2C2F34, 0x7C1010, new Item.Properties()
+	);
+	/** 尸壳领主刷怪蛋：配色照僵尸领主 */
+	public static final Item HUSK_LORD_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.HUSK_LORD, 0x0E0509, 0x9C1240, new Item.Properties()
+	);
+	/** 血眼溺尸刷怪蛋：深海青黑底 + 血红斑点 */
+	public static final Item BLOOD_DROWNED_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.BLOOD_DROWNED, 0x0A2A30, 0xA81B2B, new Item.Properties()
+	);
+	/** 士兵溺尸刷怪蛋：暗青灰底 + 暗血斑点 */
+	public static final Item SOLDIER_DROWNED_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SOLDIER_DROWNED, 0x24363C, 0x8A1212, new Item.Properties()
+	);
+	/** 溺尸领主刷怪蛋：近黑青底 + 暗酒红斑点 */
+	public static final Item DROWNED_LORD_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.DROWNED_LORD, 0x051318, 0x9E1230, new Item.Properties()
 	);
 	public static final Item FROST_MARROW = new Item(new Item.Properties());
 	public static final Item FROST_BONE = new Item(new Item.Properties());
@@ -52,6 +79,46 @@ public final class ModItems {
 	);
 	public static final Item ACE_SNIPER_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.ACE_SNIPER, 0x343435, 0xD8E0ED, new Item.Properties()
+	);
+	/** 流浪者三兄弟的刷怪蛋：冰蓝 / 雪白 / 荧光青三套反色，背包里一眼能分开 */
+	public static final Item STRAY_DEADLY_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.STRAY_DEADLY, 0x9FCEDD, 0x26404E, new Item.Properties()
+	);
+	public static final Item SMALL_STRAY_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SMALL_STRAY, 0xE4F2F7, 0x3D6B7D, new Item.Properties()
+	);
+	public static final Item ACE_STRAY_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ACE_STRAY, 0x22404F, 0x7FE0F5, new Item.Properties()
+	);
+	/** 焦骸家族刷怪蛋：沙黄底 + 焦褐斑 / 浅沙底 + 暗红眼斑 / 焦褐底 + 亮沙斑 */
+	public static final Item PARCHED_DEADLY_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.PARCHED_DEADLY, 0xD9B072, 0x6B4A2A, new Item.Properties()
+	);
+	public static final Item SMALL_PARCHED_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.SMALL_PARCHED, 0xEFDFB4, 0x8A3A28, new Item.Properties()
+	);
+	public static final Item ACE_PARCHED_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ACE_PARCHED, 0x5A3A1E, 0xE8C88A, new Item.Properties()
+	);
+	/** 僵尸牛掉落：僵尸牛肉，数值照腐肉做（4 营养 / 0.1 饱和 / 80% 概率 30 秒饥饿） */
+	public static final Item ZOMBIE_BEEF = new Item(new Item.Properties().food(
+			new FoodProperties.Builder()
+					.nutrition(4)
+					.saturationMod(0.1F)
+					.effect(new MobEffectInstance(MobEffects.HUNGER, 600, 0), 0.8F)
+					.build()
+	));
+	/** 僵尸牛的刷怪蛋：腐绿底 + 血红斑点 */
+	public static final Item ZOMBIE_COW_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ZOMBIE_COW, 0x7E9440, 0xFF3030, new Item.Properties()
+	);
+	/** 末影重锤的刷怪蛋：末影黑紫底 + 紫色高光 */
+	public static final Item ENDER_HAMMER_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ENDER_HAMMER, 0x0E0A14, 0xA45CE8, new Item.Properties()
+	);
+	/** 天使末影人的刷怪蛋：羽白底 + 恶魔红点 */
+	public static final Item ANGEL_ENDERMAN_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.ANGEL_ENDERMAN, 0xEDE9F2, 0xC0303A, new Item.Properties()
 	);
 	public static final Item HELL_CREEPER_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.HELL_CREEPER, 0x6E0F0C, 0x1A0605, new Item.Properties()
@@ -101,7 +168,13 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("blood_pearl"), BLOOD_PEARL);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_iron_ingot"), BLOODY_IRON_INGOT);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("blood_zombie_spawn_egg"), BLOOD_ZOMBIE_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("blood_husk_spawn_egg"), BLOOD_HUSK_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("soldier_zombie_spawn_egg"), SOLDIER_ZOMBIE_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("soldier_husk_spawn_egg"), SOLDIER_HUSK_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("husk_lord_spawn_egg"), HUSK_LORD_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("blood_drowned_spawn_egg"), BLOOD_DROWNED_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("soldier_drowned_spawn_egg"), SOLDIER_DROWNED_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("drowned_lord_spawn_egg"), DROWNED_LORD_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("frost_marrow"), FROST_MARROW);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("frost_bone"), FROST_BONE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bone_needle"), BONE_NEEDLE);
@@ -114,6 +187,12 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("skeleton_deadly_spawn_egg"), SKELETON_DEADLY_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_skeleton_spawn_egg"), SMALL_SKELETON_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ace_sniper_spawn_egg"), ACE_SNIPER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("stray_deadly_spawn_egg"), STRAY_DEADLY_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_stray_spawn_egg"), SMALL_STRAY_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ace_stray_spawn_egg"), ACE_STRAY_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("parched_deadly_spawn_egg"), PARCHED_DEADLY_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("small_parched_spawn_egg"), SMALL_PARCHED_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ace_parched_spawn_egg"), ACE_PARCHED_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("hell_creeper_spawn_egg"), HELL_CREEPER_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("nuclear_dust"), NUCLEAR_DUST);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("nuclear_creeper_spawn_egg"), NUCLEAR_CREEPER_SPAWN_EGG);
@@ -126,6 +205,10 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("crimson_spider_eye"), CRIMSON_SPIDER_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("venom_gland"), VENOM_GLAND);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("giant_venom_spider_spawn_egg"), GIANT_VENOM_SPIDER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_beef"), ZOMBIE_BEEF);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("zombie_cow_spawn_egg"), ZOMBIE_COW_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("ender_hammer_spawn_egg"), ENDER_HAMMER_SPAWN_EGG);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("angel_enderman_spawn_egg"), ANGEL_ENDERMAN_SPAWN_EGG);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("spider_fairy_eye"), SPIDER_FAIRY_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("protection_v_book"), PROTECTION_V_BOOK);
@@ -157,12 +240,24 @@ public final class ModItems {
 					out.accept(ModBlocks.NUCLEAR_TNT_ITEM);
 					out.accept(ModBlocks.WITHER_TNT_ITEM);
 					out.accept(BLOOD_ZOMBIE_SPAWN_EGG);
+					out.accept(BLOOD_HUSK_SPAWN_EGG);
 					out.accept(SOLDIER_ZOMBIE_SPAWN_EGG);
+					out.accept(SOLDIER_HUSK_SPAWN_EGG);
+					out.accept(HUSK_LORD_SPAWN_EGG);
+		out.accept(BLOOD_DROWNED_SPAWN_EGG);
+		out.accept(SOLDIER_DROWNED_SPAWN_EGG);
+		out.accept(DROWNED_LORD_SPAWN_EGG);
 					out.accept(ZOMBIE_KING_SPAWN_EGG);
 					out.accept(ZOMBIE_LORD_SPAWN_EGG);
 					out.accept(SKELETON_DEADLY_SPAWN_EGG);
 					out.accept(SMALL_SKELETON_SPAWN_EGG);
 					out.accept(ACE_SNIPER_SPAWN_EGG);
+					out.accept(STRAY_DEADLY_SPAWN_EGG);
+					out.accept(SMALL_STRAY_SPAWN_EGG);
+					out.accept(ACE_STRAY_SPAWN_EGG);
+					out.accept(PARCHED_DEADLY_SPAWN_EGG);
+					out.accept(SMALL_PARCHED_SPAWN_EGG);
+					out.accept(ACE_PARCHED_SPAWN_EGG);
 					out.accept(HELL_CREEPER_SPAWN_EGG);
 					out.accept(NUCLEAR_CREEPER_SPAWN_EGG);
 					out.accept(GHOST_CREEPER_SPAWN_EGG);
@@ -170,6 +265,10 @@ public final class ModItems {
 					out.accept(SPIDER_MOTHER_SPAWN_EGG);
 					out.accept(GREAT_SPIDER_MOTHER_SPAWN_EGG);
 					out.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
+					out.accept(ZOMBIE_BEEF);
+					out.accept(ZOMBIE_COW_SPAWN_EGG);
+		out.accept(ENDER_HAMMER_SPAWN_EGG);
+					out.accept(ANGEL_ENDERMAN_SPAWN_EGG);
 				})
 				.build());
 

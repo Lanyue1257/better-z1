@@ -1,0 +1,119 @@
+package com.lanyue.tools.entity;
+
+import com.lanyue.tools.DroppedGear;
+import com.lanyue.tools.ModItems;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.world.DifficultyInstance;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.SpawnGroupData;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.monster.Drowned;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantments;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.ServerLevelAccessor;
+
+/**
+ * 士兵溺尸：士兵僵尸的溺尸版，数值、装备、掉落完全照抄，只把铁剑换成三叉戟。
+ * 出现时必定身穿全套 Protection I 铁甲、手持穿刺 I 三叉戟，生命上限 25。
+ */
+public class SoldierDrowned extends Drowned {
+    /** 护甲等级（全套附魔铁甲） */
+    private static final int ARMOR_PROTECTION_LEVEL = 1;
+    /** 三叉戟固定附魔：穿刺 I */
+    private static final int TRIDENT_IMPALING_LEVEL = 1;
+    /** 生命上限 */
+    private static final double MAX_HEALTH = 25.0D;
+
+    /** 三叉戟掉落基础概率 */
+    private static final float TRIDENT_DROP_CHANCE = 0.08F;
+    /** 每级抢夺增加的概率 */
+    private static final float TRIDENT_DROP_CHANCE_PER_LOOTING = 0.02F;
+    /** 染血铁锭掉落上限（1~3） */
+    private static final int MAX_INGOT_DROP = 3;
+
+    public SoldierDrowned(EntityType<? extends Drowned> entityType, Level level) {
+        super(entityType, level);
+        this.xpReward = 50;
+    }
+
+    @Override
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty,
+                                        MobSpawnType spawnType, SpawnGroupData spawnData,
+                                        CompoundTag dataTag) {
+        SpawnGroupData result = super.finalizeSpawn(level, difficulty, spawnType, spawnData, dataTag);
+        // 不管是自然刷、刷怪蛋刷还是刷怪笼刷，只要出现就配齐装备
+        equipFullIronArmor();
+        giveTrident();
+        setAttributeBaseValue(Attributes.MAX_HEALTH, MAX_HEALTH);
+        setHealth(getMaxHealth());
+        return result;
+    }
+
+    private void equipFullIronArmor() {
+        equipArmorPiece(EquipmentSlot.HEAD, Items.IRON_HELMET);
+        equipArmorPiece(EquipmentSlot.CHEST, Items.IRON_CHESTPLATE);
+        equipArmorPiece(EquipmentSlot.LEGS, Items.IRON_LEGGINGS);
+        equipArmorPiece(EquipmentSlot.FEET, Items.IRON_BOOTS);
+    }
+
+    private void equipArmorPiece(EquipmentSlot slot, Item item) {
+        ItemStack stack = new ItemStack(item);
+        stack.enchant(Enchantments.ALL_DAMAGE_PROTECTION, ARMOR_PROTECTION_LEVEL);
+        // 穿上时就已经是磨损状态，原版按 dropChance 掉出来的也是磨损品
+        setItemSlot(slot, DroppedGear.worn(stack, getRandom()));
+        setDropChance(slot, 0.01F);
+    }
+
+    private void giveTrident() {
+        ItemStack trident = createTrident();
+        setItemSlot(EquipmentSlot.MAINHAND, trident);
+        // 三叉戟的掉落由 dropCustomDeathLoot 单独控制，避免原版装备掉落再掉一把
+        setDropChance(EquipmentSlot.MAINHAND, 0.0F);
+    }
+
+    private static ItemStack createTrident() {
+        ItemStack trident = new ItemStack(Items.TRIDENT);
+        trident.enchant(Enchantments.IMPALING, TRIDENT_IMPALING_LEVEL);
+        return trident;
+    }
+
+    private void setAttributeBaseValue(Attribute attribute, double value) {
+        if (getAttribute(attribute) != null) {
+            getAttribute(attribute).setBaseValue(value);
+        }
+    }
+
+    @Override
+    protected void dropCustomDeathLoot(DamageSource source, int lootingLevel, boolean recentlyHit) {
+        super.dropCustomDeathLoot(source, lootingLevel, recentlyHit);
+
+        // 1) 那把被磨钝的三叉戟：低概率，受抢夺影响
+        float tridentChance = TRIDENT_DROP_CHANCE + TRIDENT_DROP_CHANCE_PER_LOOTING * lootingLevel;
+        if (getRandom().nextFloat() < tridentChance) {
+            DroppedGear.spawnWorn(this, createTrident());
+        }
+
+        // 2) 染血铁锭 1~3 枚，保底 1，上限就是 3（抢夺不再叠加数量）
+        int count = 1 + getRandom().nextInt(MAX_INGOT_DROP);
+        spawnAtLocation(new ItemStack(ModItems.BLOODY_IRON_INGOT, count));
+    }
+
+    @Override
+    public void readAdditionalSaveData(CompoundTag tag) {
+        super.readAdditionalSaveData(tag);
+        setAttributeBaseValue(Attributes.MAX_HEALTH, MAX_HEALTH);
+        setHealth(Math.min(getHealth(), getMaxHealth()));
+    }
+
+    @Override
+    public void addAdditionalSaveData(CompoundTag tag) {
+        super.addAdditionalSaveData(tag);
+    }
+}

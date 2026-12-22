@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 2718281,
+    "spacing": 96,
+    "separation": 30,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "better-z1:cloud_castle",
+      "weight": 1
+    }
+  ]
+}
