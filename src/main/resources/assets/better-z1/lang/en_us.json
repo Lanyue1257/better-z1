@@ -147,8 +147,8 @@
   "item.better-z1.unbreakable_book.effect": "Enchantment: Unbreakable (durability never decreases)",
   "item.better-z1.unbreakable_book.usage": "Hold the item you want to enchant in your other hand",
   "item.better-z1.unbreakable_book.hint": "Your other hand must hold an item with durability",
-  "item.better-z1.unbreakable_book.full": "This item is already Unbreakable"
-,
+  "item.better-z1.unbreakable_book.full": "This item is already Unbreakable",
   "entity.better-z1.village_guard": "Village Soldier",
-  "item.better-z1.village_guard_spawn_egg": "Village Soldier Spawn Egg"
+  "item.better-z1.village_guard_spawn_egg": "Village Soldier Spawn Egg",
+  "structure.better-z1.fantasy_hut": "Fantasy Hut"
 }

@@ -147,8 +147,8 @@
   "item.better-z1.unbreakable_book.effect": "附魔：无法破坏（耐久永不下降）",
   "item.better-z1.unbreakable_book.usage": "先让另一只手拿着要附魔的物品",
   "item.better-z1.unbreakable_book.hint": "另一只手要拿着有耐久的物品才行",
-  "item.better-z1.unbreakable_book.full": "这件物品已经无法破坏了"
-,
+  "item.better-z1.unbreakable_book.full": "这件物品已经无法破坏了",
   "entity.better-z1.village_guard": "村民士兵",
-  "item.better-z1.village_guard_spawn_egg": "村民士兵刷怪蛋"
+  "item.better-z1.village_guard_spawn_egg": "村民士兵刷怪蛋",
+  "structure.better-z1.fantasy_hut": "幻想小屋"
 }

@@ -1,0 +1,15 @@
+{
+  "placement": {
+    "type": "minecraft:random_spread",
+    "salt": 3141593,
+    "spacing": 96,
+    "separation": 30,
+    "spread_type": "linear"
+  },
+  "structures": [
+    {
+      "structure": "better-z1:fantasy_hut",
+      "weight": 1
+    }
+  ]
+}

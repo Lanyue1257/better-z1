@@ -36,6 +36,7 @@ import net.minecraft.nbt.NbtUtils;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MoverType;
 import net.minecraft.world.entity.animal.IronGolem;
 import net.minecraft.world.entity.npc.AbstractVillager;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -77,6 +78,24 @@ import org.joml.Vector3f;
  * 只通过祭坛召唤或指令生成，不会自然刷出。
  */
 public class ZombieKing extends Zombie implements GeoEntity {
+
+    /**
+     * 岩浆里原版只给 2% 的推进力（{@code moveRelative(0.02F)}），莱纳会被流出来的岩浆卡在原地。
+     * 免疫火焰的 Boss 不该被岩浆拦住，这里把推进力放大到 12% 并保留上浮，让它能蹚过去。
+     */
+    @Override
+    public void travel(Vec3 travelVector) {
+        if (!this.isInLava() || this.level().isClientSide || !this.isEffectiveAi()) {
+            super.travel(travelVector);
+            return;
+        }
+        this.moveRelative(0.12F, travelVector);
+        this.move(MoverType.SELF, this.getDeltaMovement());
+        Vec3 dm = this.getDeltaMovement().scale(0.7D);
+        this.setDeltaMovement(dm.x, dm.y + 0.05D, dm.z);
+        this.fallDistance = 0.0F;
+    }
+
     private static final RawAnimation ANIM_IDLE = RawAnimation.begin().thenLoop("idle");
     private static final RawAnimation ANIM_WALK = RawAnimation.begin().thenLoop("walk");
     /** 临时：移动状态直接播 run，方便在游戏里直接看到跑姿（突进技能做好后改回 walk） */
@@ -635,8 +654,8 @@ public class ZombieKing extends Zombie implements GeoEntity {
                     slamHit();
                 } else if (spec != null && "enrage".equals(spec.anim())) {
                     roarShock();
-                } else if (t != null && t.isAlive() && !t.isSpectator() && this.distanceToSqr(t) <= 16.0D) {
-                    // 2 tick 内目标可能跑开，超出近战范围就不再结算
+                } else if (t != null && t.isAlive() && !t.isSpectator() && this.inMeleeRange(t, 0.6D)) {
+                    // 2 tick 内目标可能跑开，超出近战范围就不再结算（多给 0.6 格余量）
                     if (super.doHurtTarget(t)) {
                         this.noHitTicks = 0;
                         this.hitStreak++;
@@ -918,6 +937,31 @@ public class ZombieKing extends Zombie implements GeoEntity {
     }
 
     /**
+     * 近战够得着的水平余量：自身箱子水平外扩这么多再和目标箱子比。
+     *
+     * <p>1.3 是照"对玩家保持原样"定的：莱纳半宽 0.4 + 1.3 + 玩家半宽 0.3 = 2.0 格，
+     * 和原来那条"中心距 ≤ 2 格"完全等价，所以打玩家的手感、搭高台的打法都不变。</p>
+     *
+     * <p>换来的好处是对大型 boss 也成立——原来用中心点比距离，4 格宽的 boss 箱体相贴时
+     * 中心距最少也有 2.4 格（d²=5.76 > 4），门槛永远到不了，普攻一次都打不出来。
+     * 改成箱体判据后，箱体之间留 1.3 格就能砍，体格越大越不吃亏。</p>
+     */
+    private static final double MELEE_PAD = 1.3D;
+
+    /** 竖直方向不外扩，避免它凭空打到高台上的玩家。 */
+    boolean inMeleeRange(Entity target) {
+        return inMeleeRange(target, 0.0D);
+    }
+
+    boolean inMeleeRange(Entity target, double extraPad) {
+        if (target == null) {
+            return false;
+        }
+        AABB box = this.getBoundingBox().inflate(MELEE_PAD + extraPad, 0.0D, MELEE_PAD + extraPad);
+        return box.intersects(target.getBoundingBox());
+    }
+
+    /**
      * 直线推进：不走 NavGraph，直接让 MoveControl 朝目标点走，
      * 撞到东西就跳一下。这样不会出现寻路反复重算导致的左右摇摆。
      */
@@ -954,8 +998,7 @@ public class ZombieKing extends Zombie implements GeoEntity {
             if (this.king.isCombatLocked()) {
                 return;   // 只有跃起下劈的前段锁动作，收剑那截已经可以追打了
             }
-            double d = this.king.distanceToSqr(t);
-            if (d > 4.0D) {
+            if (!this.king.inMeleeRange(t)) {
                 this.king.getMoveControl().setWantedPosition(t.getX(), t.getY(), t.getZ(), 1.0D);
                 // 卡住了就跳，跳得比普通怪高，能上 2 格
                 if (this.king.horizontalCollision && this.king.onGround()) {
@@ -1314,7 +1357,7 @@ public class ZombieKing extends Zombie implements GeoEntity {
         controllers.add(new AnimationController<>(this, "main", 3, this::animate));
     }
 
-    /** 普攻走技能表里的 "attack"：冷却没到就拒绝，施放中（任何技能）也拒绝插入。 */
+    /** 普攻。 */
     @Override
     public boolean doHurtTarget(Entity target) {
         if (!castSkill("attack", target)) {
@@ -1334,9 +1377,8 @@ public class ZombieKing extends Zombie implements GeoEntity {
             }
         }
         this.swing(InteractionHand.MAIN_HAND, true);
-        // 三下平 A 攒满，接一记回旋斩
-        this.attackChain++;
-        if (this.attackChain >= 3) {
+        // 平 A 三下攒满，接回旋斩
+        if (++this.attackChain >= 3) {
             this.attackChain = 0;
             this.pendingWhirl = true;
         }
@@ -1352,11 +1394,11 @@ public class ZombieKing extends Zombie implements GeoEntity {
         if (spec == null) {
             return false;
         }
-        // 正在施放技能就不许再出手；普通攻击只受自己的出手间隔管，不吃技能冷却
+        // 正在施放技能就不许再出手；三条普攻只受自己的出手间隔管，不吃技能冷却
         if (this.entityData.get(SKILL_TICKS) > 0) {
             return false;
         }
-        if (!"attack".equals(anim) && this.skillCooldown > 0) {
+        if (!anim.startsWith("attack") && this.skillCooldown > 0) {
             return false;
         }
         if (level().isClientSide) {
