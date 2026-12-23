@@ -35,11 +35,14 @@ import com.lanyue.tools.client.render.AngelEndermanRenderer;
 import com.lanyue.tools.client.render.HolyOrbRenderer;
 import com.lanyue.tools.client.render.ZombieLordRenderer;
 import com.lanyue.tools.client.render.WitherTntRenderer;
+import com.lanyue.tools.client.render.VillageGuardModel;
+import com.lanyue.tools.client.render.VillageGuardRenderer;
 import com.lanyue.tools.client.particle.ShockwaveParticle;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 
 public class BetterZ1Client implements ClientModInitializer {
 	@Override
@@ -76,6 +79,9 @@ public class BetterZ1Client implements ClientModInitializer {
 		EntityRendererRegistry.register(ModEntities.ENDER_HAMMER, EnderHammerRenderer::new);
 		EntityRendererRegistry.register(ModEntities.ANGEL_ENDERMAN, AngelEndermanRenderer::new);
 		EntityRendererRegistry.register(ModEntities.HOLY_ORB, HolyOrbRenderer::new);
+		// 村庄守卫：自己排的村民比例模型，得先登记这一层
+		EntityModelLayerRegistry.registerModelLayer(VillageGuardModel.LAYER, VillageGuardModel::createBodyLayer);
+		EntityRendererRegistry.register(ModEntities.VILLAGE_GUARD, VillageGuardRenderer::new);
 
 		ReinerBossBar.register();
 

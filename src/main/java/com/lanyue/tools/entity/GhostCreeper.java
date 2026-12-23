@@ -106,6 +106,8 @@ public class GhostCreeper extends Creeper {
     private void ghostBlast() {
         // 自爆死亡不算玩家击杀：不给任何掉落
         this.selfDestructed = true;
+        // 和原版苦力怕一样：引爆瞬间直接消失，不播倒地动画
+        this.dead = true;
         Level level = level();
         double x = getX();
         double y = getY();
@@ -122,7 +124,8 @@ public class GhostCreeper extends Creeper {
         }
         BetterZ1.LOGGER.info("鬼怕在 {} 自爆，威力 {}", blockPosition(), power);
 
-        kill();
+        // 不再走 kill()：kill 会播死亡动画（尸体侧倒），原版苦力怕是炸完直接消失
+        this.discard();
     }
 
     /** 坑洞：坑底铺岩浆块、坑内点火，比核能苦力怕再大一圈 */

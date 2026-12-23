@@ -120,6 +120,10 @@ public final class ModItems {
 	public static final Item ANGEL_ENDERMAN_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.ANGEL_ENDERMAN, 0xEDE9F2, 0xC0303A, new Item.Properties()
 	);
+	/** 村民士兵的刷怪蛋：村民灰袍底 + 肤色斑点 */
+	public static final Item VILLAGE_GUARD_SPAWN_EGG = new SpawnEggItem(
+			ModEntities.VILLAGE_GUARD, 0x6E6B66, 0xC09070, new Item.Properties()
+	);
 	public static final Item HELL_CREEPER_SPAWN_EGG = new SpawnEggItem(
 			ModEntities.HELL_CREEPER, 0x6E0F0C, 0x1A0605, new Item.Properties()
 	);
@@ -155,6 +159,18 @@ public final class ModItems {
 	/** 专属附魔书：保护 V（右键给另一只手的装备打上，绕过原版铁砧上限） */
 	public static final Item PROTECTION_V_BOOK = new com.lanyue.tools.item.ProtectionBookItem(
 			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.RARE)
+	);
+	/** 专属附魔书：无法破坏（右键给另一只手的有耐久物品打上「无法破坏」） */
+	public static final Item UNBREAKABLE_BOOK = new com.lanyue.tools.item.UnbreakableBookItem(
+			new Item.Properties().stacksTo(16).rarity(net.minecraft.world.item.Rarity.EPIC)
+	);
+	/** 末影重锤掉落：重锤碎块（深紫金属残片，崩口边缘 + 紫色高光） */
+	public static final Item HAMMER_SHARD = new Item(new Item.Properties());
+	/** 天使末影人掉落：恶魔之羽（暗红羽轴 + 亮红羽枝） */
+	public static final Item DEMON_FEATHER = new Item(new Item.Properties().rarity(net.minecraft.world.item.Rarity.UNCOMMON));
+	/** 天使末影人掉落：恶魔珍珠（投掷传送，永不消耗，15 秒冷却） */
+	public static final Item DEMON_PEARL = new com.lanyue.tools.item.DemonPearlItem(
+			new Item.Properties().rarity(net.minecraft.world.item.Rarity.RARE)
 	);
 	/** 僵王掉落：真正的下界合金剑（数值与下界合金剑一致，3 附加伤害 / 1.6 攻速），永不磨损 */
 	public static final Item BLOODY_NETHERITE_SWORD = new com.lanyue.tools.item.UnbreakableSwordItem(
@@ -212,6 +228,11 @@ public final class ModItems {
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("spider_fairy_eye"), SPIDER_FAIRY_EYE);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("bloody_netherite_sword"), BLOODY_NETHERITE_SWORD);
 		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("protection_v_book"), PROTECTION_V_BOOK);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("unbreakable_book"), UNBREAKABLE_BOOK);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("hammer_shard"), HAMMER_SHARD);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("demon_feather"), DEMON_FEATHER);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("demon_pearl"), DEMON_PEARL);
+		Registry.register(BuiltInRegistries.ITEM, BetterZ1.id("village_guard_spawn_egg"), VILLAGE_GUARD_SPAWN_EGG);
 
 		Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, BetterZ1.id("z1"), FabricItemGroup.builder()
 				.title(Component.translatable("itemGroup.better-z1.z1"))
@@ -219,6 +240,7 @@ public final class ModItems {
 				.displayItems((params, out) -> {
 					out.accept(BLOODY_NETHERITE_SWORD);
 					out.accept(PROTECTION_V_BOOK);
+					out.accept(UNBREAKABLE_BOOK);
 					out.accept(BLOOD_PEARL);
 					out.accept(BLOODY_IRON_INGOT);
 					out.accept(FROST_MARROW);
@@ -267,8 +289,12 @@ public final class ModItems {
 					out.accept(GIANT_VENOM_SPIDER_SPAWN_EGG);
 					out.accept(ZOMBIE_BEEF);
 					out.accept(ZOMBIE_COW_SPAWN_EGG);
-		out.accept(ENDER_HAMMER_SPAWN_EGG);
+					out.accept(ENDER_HAMMER_SPAWN_EGG);
 					out.accept(ANGEL_ENDERMAN_SPAWN_EGG);
+					out.accept(HAMMER_SHARD);
+					out.accept(DEMON_FEATHER);
+					out.accept(DEMON_PEARL);
+					out.accept(VILLAGE_GUARD_SPAWN_EGG);
 				})
 				.build());
 

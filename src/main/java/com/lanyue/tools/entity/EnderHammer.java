@@ -1,5 +1,6 @@
 package com.lanyue.tools.entity;
 
+import com.lanyue.tools.ModItems;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -194,7 +195,7 @@ public class EnderHammer extends EnderMan implements GeoEntity {
         }
     }
 
-    /** 末影珍珠 0~1，每级抢夺再多一次 0~1 的机会 */
+    /** 末影珍珠 0~1（抢夺每级再多一次 0~1）；重锤碎块必掉 1 个，抢夺每级 50% 再多 1 个 */
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int lootingLevel, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, lootingLevel, recentlyHit);
@@ -207,6 +208,13 @@ public class EnderHammer extends EnderMan implements GeoEntity {
         if (pearls > 0) {
             spawnAtLocation(new ItemStack(Items.ENDER_PEARL, pearls));
         }
+        int shards = 1;
+        for (int i = 0; i < lootingLevel; i++) {
+            if (getRandom().nextFloat() < 0.5F) {
+                shards++;
+            }
+        }
+        spawnAtLocation(new ItemStack(ModItems.HAMMER_SHARD, shards));
     }
 
     // ---------------- 声音 ----------------

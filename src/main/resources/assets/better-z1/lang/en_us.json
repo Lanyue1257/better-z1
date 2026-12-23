@@ -46,6 +46,8 @@
   "item.better-z1.frost_marrow": "Frost Marrow",
   "item.better-z1.frost_bone": "Frost Bone",
   "item.better-z1.lord_blood": "Zombie Lord's Blood",
+  "item.better-z1.hammer_shard": "Hammer Shard",
+  "item.better-z1.demon_feather": "Demon Feather",
   "item.better-z1.zombie_king_eye": "Zombie King's Eye",
   "enchantment.better-z1.unbreakable": "Unbreakable",
   "item.better-z1.unbreakable": "Unbreakable",
@@ -138,5 +140,15 @@
   "item.better-z1.ender_hammer_spawn_egg": "Ender Hammer Spawn Egg",
   "entity.better-z1.angel_enderman": "Angel Enderman",
   "item.better-z1.angel_enderman_spawn_egg": "Angel Enderman Spawn Egg",
-  "subtitles.better-z1.angel_enderman.cast": "Angel Enderman fires"
+  "subtitles.better-z1.angel_enderman.cast": "Angel Enderman fires",
+  "item.better-z1.demon_pearl": "Demon Pearl",
+  "item.better-z1.demon_pearl.tip": "Right-click to throw, teleports you on impact (10s cooldown)",
+  "item.better-z1.unbreakable_book": "Unbreakable",
+  "item.better-z1.unbreakable_book.effect": "Enchantment: Unbreakable (durability never decreases)",
+  "item.better-z1.unbreakable_book.usage": "Hold the item you want to enchant in your other hand",
+  "item.better-z1.unbreakable_book.hint": "Your other hand must hold an item with durability",
+  "item.better-z1.unbreakable_book.full": "This item is already Unbreakable"
+,
+  "entity.better-z1.village_guard": "Village Soldier",
+  "item.better-z1.village_guard_spawn_egg": "Village Soldier Spawn Egg"
 }

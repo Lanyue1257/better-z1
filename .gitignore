@@ -54,3 +54,9 @@ blockbench/
 
 # 本机构建脚本（写死了本机 JDK / mods 路径，只在自己电脑上用）
 build-and-deploy.bat
+
+# 本机构建日志与临时参考图
+fabric-build-log.txt
+build-log.txt
+_ref/
+

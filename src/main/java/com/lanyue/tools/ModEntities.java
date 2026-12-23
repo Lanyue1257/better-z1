@@ -30,6 +30,7 @@ import com.lanyue.tools.entity.ZombieKing;
 import com.lanyue.tools.entity.ZombieCow;
 import com.lanyue.tools.entity.EnderHammer;
 import com.lanyue.tools.entity.AngelEnderman;
+import com.lanyue.tools.entity.VillageGuard;
 import com.lanyue.tools.entity.HolyOrb;
 import com.lanyue.tools.entity.ZombieLord;
 import net.minecraft.core.Registry;
@@ -359,6 +360,16 @@ public final class ModEntities {
                     .build("holy_orb")
     );
 
+    /** 村庄守卫：村民的守夜人，玩家骨架（会挥剑、会拉弓），只在村庄里刷，不自然生成 */
+    public static final EntityType<VillageGuard> VILLAGE_GUARD = Registry.register(
+            BuiltInRegistries.ENTITY_TYPE,
+            BetterZ1.id("village_guard"),
+            EntityType.Builder.of(VillageGuard::new, MobCategory.CREATURE)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(10)
+                    .build("village_guard")
+    );
+
     private ModEntities() {
     }
 
@@ -388,6 +399,7 @@ public final class ModEntities {
         BetterZ1.LOGGER.info("已注册僵尸牛：{}", BetterZ1.id("zombie_cow"));
         BetterZ1.LOGGER.info("已注册末影重锤：{}", BetterZ1.id("ender_hammer"));
         BetterZ1.LOGGER.info("已注册天使末影人：{}", BetterZ1.id("angel_enderman"));
+        BetterZ1.LOGGER.info("已注册村庄守卫：{}", BetterZ1.id("village_guard"));
     }
 }
 

@@ -438,13 +438,20 @@ public class BetterZ1 implements ModInitializer {
 				ModEntities.ANGEL_ENDERMAN,
 				AngelEnderman.createAttributes()
 		);
+		// 村庄守卫：血 30、攻 5、护甲 4、移速 0.30、索敌 32 格
+		FabricDefaultAttributeRegistry.register(
+				ModEntities.VILLAGE_GUARD,
+				com.lanyue.tools.entity.VillageGuard.createAttributes()
+		);
+		// 守卫不进原版刷怪表，改成"村庄里按床补人"（见 VillageGuardSpawner）
+		com.lanyue.tools.VillageGuardSpawner.register();
 
 		// 血眼僵尸（杂兵）：和地狱苦力怕、骷髅死士同一档，权重 45
 		BiomeModifications.addSpawn(
 				OVERWORLD_WITHOUT_DESERT_OR_BADLANDS,
 				MobCategory.MONSTER,
 				ModEntities.BLOOD_ZOMBIE,
-				45,
+				60,
 				1,
 				3
 		);
@@ -454,7 +461,7 @@ public class BetterZ1 implements ModInitializer {
 				OVERWORLD_WITHOUT_DESERT_OR_BADLANDS,
 				MobCategory.MONSTER,
 				ModEntities.SOLDIER_ZOMBIE,
-				15,
+				20,
 				1,
 				2
 		);
@@ -535,7 +542,7 @@ public class BetterZ1 implements ModInitializer {
 				OVERWORLD_WITHOUT_DESERT_OR_BADLANDS,
 				MobCategory.MONSTER,
 				ModEntities.SKELETON_DEADLY,
-				45,
+				60,
 				1,
 				2
 		);
@@ -545,7 +552,7 @@ public class BetterZ1 implements ModInitializer {
 				OVERWORLD_WITHOUT_DESERT_OR_BADLANDS,
 				MobCategory.MONSTER,
 				ModEntities.SMALL_SKELETON,
-				15,
+				20,
 				1,
 				2
 		);
@@ -585,13 +592,10 @@ public class BetterZ1 implements ModInitializer {
 				.add(ModificationPhase.REMOVALS, PARCHED_BIOMES,
 						(selection, ctx) -> ctx.getSpawnSettings()
 								.removeSpawnsOfEntityType(EntityType.SKELETON));
-		// 恶地原版压根没有尸壳，只有普通僵尸（权重 95）。这里给恶地补上原版尸壳的 80 权重，
-		// 再把恶地的普通僵尸整个摘掉，让恶地和沙漠一样只剩尸壳系
+		// 恶地原版只有普通僵尸（权重 95）、没有尸壳。这里只把普通僵尸摘掉，
+		// 不再补原版尸壳 80(4-4)——补了之后一次刷 4 只的普通尸壳会把血眼尸壳 45(1-3) 彻底盖住，
+		// 实测恶地只看得到普通尸壳。摘掉僵尸后，恶地的尸壳位由模组三兄弟接手。
 		BiomeModifications.create(BetterZ1.id("badlands_husk"))
-				.add(ModificationPhase.ADDITIONS, BiomeSelectors.tag(BiomeTags.IS_BADLANDS),
-						(selection, ctx) -> ctx.getSpawnSettings()
-								.addSpawn(MobCategory.MONSTER,
-										new MobSpawnSettings.SpawnerData(EntityType.HUSK, 80, 4, 4)))
 				.add(ModificationPhase.REMOVALS, BiomeSelectors.tag(BiomeTags.IS_BADLANDS),
 						(selection, ctx) -> ctx.getSpawnSettings()
 								.removeSpawnsOfEntityType(EntityType.ZOMBIE));
@@ -625,7 +629,7 @@ public class BetterZ1 implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.HELL_CREEPER,
-				45,
+				60,
 				1,
 				1
 		);
@@ -644,7 +648,7 @@ public class BetterZ1 implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.NUCLEAR_CREEPER,
-				15,
+				20,
 				1,
 				1
 		);
@@ -664,7 +668,7 @@ public class BetterZ1 implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.SPIDER_MOTHER,
-				45,
+				60,
 				1,
 				1
 		);
@@ -674,7 +678,7 @@ public class BetterZ1 implements ModInitializer {
 				BiomeSelectors.foundInOverworld(),
 				MobCategory.MONSTER,
 				ModEntities.GREAT_SPIDER_MOTHER,
-				15,
+				20,
 				1,
 				1
 		);
@@ -720,13 +724,14 @@ public class BetterZ1 implements ModInitializer {
 				2
 		);
 
-		// 天使末影人：末地是老家，权重 2（末地怪物组末影人 10 + 重锤 8 + 它 2）
+		// 天使末影人：末地是老家，权重 1（末地怪物组末影人 10 + 重锤 8 + 它 1）
+		// 原本是 2，实测一整片末地主岛能同时站 3 只，太密了，砍半
 		// 再叠加实体内部按维度区分的骰子，末地 60%，主世界与下界 15%
 		BiomeModifications.addSpawn(
 				BiomeSelectors.foundInTheEnd(),
 				MobCategory.MONSTER,
 				ModEntities.ANGEL_ENDERMAN,
-				2,
+				1,
 				1,
 				1
 		);
@@ -739,6 +744,23 @@ public class BetterZ1 implements ModInitializer {
 				1,
 				1
 		);
+		// 主世界：原版末影人权重只有 10（怪物总权 515，占 1.9%），平原逛半天才一两只。
+		// 抬到 16，实际密度约为原来的 1.6 倍，占比 3.1%。
+		// 蘑菇岛、深暗之域、虚空本来就刷不出末影人，排除掉，避免凭空多出刷怪点；
+		// 下界的权重（下界荒地 1、灵魂沙峡谷 1、诡异森林另有一套）一律不动。
+		BiomeModifications.create(BetterZ1.id("overworld_enderman_weight"))				.add(ModificationPhase.REMOVALS,
+						BiomeSelectors.foundInOverworld()
+								.and(BiomeSelectors.excludeByKey(
+										Biomes.MUSHROOM_FIELDS, Biomes.DEEP_DARK, Biomes.THE_VOID)),
+						(selection, ctx) -> ctx.getSpawnSettings()
+								.removeSpawnsOfEntityType(EntityType.ENDERMAN))
+				.add(ModificationPhase.ADDITIONS,
+						BiomeSelectors.foundInOverworld()
+								.and(BiomeSelectors.excludeByKey(
+										Biomes.MUSHROOM_FIELDS, Biomes.DEEP_DARK, Biomes.THE_VOID)),
+						(selection, ctx) -> ctx.getSpawnSettings()
+								.addSpawn(MobCategory.MONSTER,
+										new MobSpawnSettings.SpawnerData(EntityType.ENDERMAN, 16, 1, 4)));
 		// 诡异森林：原版末影人权重只有 1，重锤 4 会占掉大半，所以把末影人抬到 8 当主角
 		BiomeModifications.create(BetterZ1.id("warped_enderman_weight"))
 				.add(ModificationPhase.REMOVALS, BiomeSelectors.includeByKey(Biomes.WARPED_FOREST),

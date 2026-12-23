@@ -1,5 +1,6 @@
 package com.lanyue.tools.entity;
 
+import com.lanyue.tools.ModItems;
 import java.util.EnumSet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -621,12 +622,14 @@ public class AngelEnderman extends Monster implements GeoEntity {
         }
     }
 
-    /** 末影珍珠 2~4 颗，每级抢夺再多 0~2 颗 */
+    /** 末影珍珠 2~4 颗（抢夺每级再 0~2 颗）；恶魔之羽固定 1 根；恶魔珍珠固定 1 颗 */
     @Override
     protected void dropCustomDeathLoot(DamageSource source, int lootingLevel, boolean recentlyHit) {
         super.dropCustomDeathLoot(source, lootingLevel, recentlyHit);
         int pearls = 2 + getRandom().nextInt(3) + getRandom().nextInt(1 + lootingLevel * 2);
         spawnAtLocation(new ItemStack(Items.ENDER_PEARL, pearls));
+        spawnAtLocation(new ItemStack(ModItems.DEMON_FEATHER, 1));
+        spawnAtLocation(new ItemStack(ModItems.DEMON_PEARL, 1));
     }
 
     // ---------------- GeckoLib ----------------

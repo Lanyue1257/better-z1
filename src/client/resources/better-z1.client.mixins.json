@@ -3,7 +3,8 @@
 	"package": "com.lanyue.tools.client.mixin",
 	"compatibilityLevel": "JAVA_17",
 	"client": [
-		"CameraMixin"
+		"CameraMixin",
+		"BossHealthOverlayMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

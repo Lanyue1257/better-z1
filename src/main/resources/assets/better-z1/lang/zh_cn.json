@@ -46,6 +46,8 @@
   "item.better-z1.frost_marrow": "寒冰骨髓",
   "item.better-z1.frost_bone": "寒冰骨",
   "item.better-z1.lord_blood": "领主血液",
+  "item.better-z1.hammer_shard": "重锤碎块",
+  "item.better-z1.demon_feather": "恶魔之羽",
   "item.better-z1.zombie_king_eye": "僵王之眼",
   "enchantment.better-z1.unbreakable": "无法破坏",
   "item.better-z1.unbreakable": "无法破坏",
@@ -138,5 +140,15 @@
   "item.better-z1.ender_hammer_spawn_egg": "末影重锤刷怪蛋",
   "entity.better-z1.angel_enderman": "天使末影人",
   "item.better-z1.angel_enderman_spawn_egg": "天使末影人刷怪蛋",
-  "subtitles.better-z1.angel_enderman.cast": "天使末影人：发射光球"
+  "subtitles.better-z1.angel_enderman.cast": "天使末影人：发射光球",
+  "item.better-z1.demon_pearl": "恶魔珍珠",
+  "item.better-z1.demon_pearl.tip": "右键投掷，落地传送（10 秒冷却）",
+  "item.better-z1.unbreakable_book": "无法破坏",
+  "item.better-z1.unbreakable_book.effect": "附魔：无法破坏（耐久永不下降）",
+  "item.better-z1.unbreakable_book.usage": "先让另一只手拿着要附魔的物品",
+  "item.better-z1.unbreakable_book.hint": "另一只手要拿着有耐久的物品才行",
+  "item.better-z1.unbreakable_book.full": "这件物品已经无法破坏了"
+,
+  "entity.better-z1.village_guard": "村民士兵",
+  "item.better-z1.village_guard_spawn_egg": "村民士兵刷怪蛋"
 }
